@@ -1,13 +1,9 @@
 name = "S4_undecidability"
 version = "0.1.0"
-defaultTargets = ["s4_undecidability"]
+defaultTargets = ["S4Undecidability"]
 
 [[lean_lib]]
 name = "S4Undecidability"
-
-[[lean_exe]]
-name = "s4_undecidability"
-root = "Main"
 
 [[require]]
 name = "mathlib"

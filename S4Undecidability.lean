@@ -1,3 +1,8 @@
--- This module serves as the root of the `S4Undecidability` library.
--- Import modules here that should be built as part of the library.
-import S4Undecidability.Basic
+module
+
+public import S4Undecidability.Graph
+public import S4Undecidability.Intersection
+public import S4Undecidability.Path
+public import S4Undecidability.Slices
+public import S4Undecidability.Summand
+public import S4Undecidability.Surgery
