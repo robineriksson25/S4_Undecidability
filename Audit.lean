@@ -10,6 +10,9 @@ open S4Undecidability
 #print axioms Graph.System.separate
 #print axioms Graph.System.collapse
 #print axioms S4Undecidability.Path.lemma_5_2
+#print axioms Support.pair_mem
+#print axioms Support.no_overlap
+#print axioms Support.lift_and_clear
 #print axioms Slices.exists_doubling
 #print axioms Slices.reflection
 #print axioms Slices.unit_of_ne_residue
