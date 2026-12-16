@@ -8,3 +8,8 @@ name = "S4Undecidability"
 [[lean_exe]]
 name = "s4_undecidability"
 root = "Main"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
