@@ -21,3 +21,13 @@ open S4Undecidability
 #print axioms Intersection.relabel_trans
 #print axioms Intersection.substitution_injective
 #print axioms Intersection.comparison_eq_one_iff
+#print axioms Lift.filling
+#print axioms Lift.Lifts.infinite_order
+#print axioms Lift.Lifts.vertex
+#print axioms Fresh.fresh_eq_one_iff
+#print axioms Placement.ofCard
+#print axioms Code.encode_injective
+#print axioms Code.decode_apply
+#print axioms Affine.cross
+#print axioms Factors.project_surjective
+#print axioms Factors.agree

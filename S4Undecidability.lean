@@ -7,3 +7,9 @@ public import S4Undecidability.Slices
 public import S4Undecidability.Summand
 public import S4Undecidability.Support
 public import S4Undecidability.Surgery
+public import S4Undecidability.Affine
+public import S4Undecidability.Code
+public import S4Undecidability.Factors
+public import S4Undecidability.Fresh
+public import S4Undecidability.Lift
+public import S4Undecidability.Placement
