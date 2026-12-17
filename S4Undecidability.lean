@@ -13,3 +13,4 @@ public import S4Undecidability.Factors
 public import S4Undecidability.Fresh
 public import S4Undecidability.Lift
 public import S4Undecidability.Placement
+public import S4Undecidability.Reduction

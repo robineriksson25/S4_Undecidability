@@ -31,3 +31,15 @@ open S4Undecidability
 #print axioms Affine.cross
 #print axioms Factors.project_surjective
 #print axioms Factors.agree
+#print axioms Orbit.membership
+#print axioms Three.R_mem_commutator
+#print axioms Three.U_mem_commutator
+#print axioms Model.relator
+#print axioms Reduction.faithful
+#print axioms Reduction.exact_intersection
+#print axioms Reduction.U_correct
+#print axioms Reduction.path_cases
+#print axioms Reduction.reduce_to_three
+#print axioms Reduction.reduce_to_path
+#print axioms Reduction.path_unsolvable
+#print axioms Reduction.small_presentation
