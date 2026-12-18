@@ -14,3 +14,6 @@ public import S4Undecidability.Fresh
 public import S4Undecidability.Lift
 public import S4Undecidability.Placement
 public import S4Undecidability.Reduction
+public import S4Undecidability.Presentation
+public import S4Undecidability.Characters
+public import S4Undecidability.Attach

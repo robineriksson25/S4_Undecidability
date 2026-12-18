@@ -43,3 +43,11 @@ open S4Undecidability
 #print axioms Reduction.reduce_to_path
 #print axioms Reduction.path_unsolvable
 #print axioms Reduction.small_presentation
+#print axioms PathSystem.Realizes.valid
+#print axioms Six.fromPath
+#print axioms Six.collapse
+#print axioms Presentation.rels_finite
+#print axioms Presentation.computable_family
+#print axioms Characters.ψ_ratio
+#print axioms Characters.χ_lab
+#print axioms Attach.attach
