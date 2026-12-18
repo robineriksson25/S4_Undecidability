@@ -59,9 +59,11 @@ def K (v : Vertex) : FreeGroup Alphabet := of (some v, .k)
 def T : FreeGroup Alphabet := of (none, .h)
 
 /-- The ordered product of five commutators, before quotienting. -/
-def product (R : FreeGroup Bool) : FreeGroup Alphabet :=
-  (vertices.map fun i => bracket (K i)
+def productOn (R : FreeGroup Bool) (vs : List Vertex) : FreeGroup Alphabet :=
+  (vs.map fun i => bracket (K i)
     (((later i).map K).prod * FreeGroup.lift H (label R i))).prod
+
+def product (R : FreeGroup Bool) := productOn R vertices
 
 variable (R : FreeGroup Bool) (V : FreeGroup Vertex)
 
@@ -143,7 +145,7 @@ theorem map_vertices (w : FreeGroup Vertex) :
   exact DFunLike.congr_fun he w
 
 theorem map_product : proj R V (product R) = P (system R V) R := by
-  unfold product P Graph.System.product Graph.System.word
+  unfold product productOn P Graph.System.product Graph.System.word
   rw [← List.prod_map_hom]
   apply congrArg List.prod
   apply List.map_congr_left

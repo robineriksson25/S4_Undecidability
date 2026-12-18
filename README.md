@@ -18,6 +18,7 @@ This is a partial formalization, not a proof or refutation of the main theorem.
 | §4 | [Graph](S4Undecidability/Graph.lean) | CRT isolation and both separations of Lemma 4.2 for a system of subgroup images. Collapse once V and P are trivial in the ambient group. The path instance below supplies the presentation map. |
 | §§4, 8 | [PathSystem](S4Undecidability/PathSystem.lean), [Six](S4Undecidability/Six.lean), [Presentation](S4Undecidability/Presentation.lean) | Explicit six-factor presentation, computable relator list from signed source words, induced map K → G(V), and collapse of G(V) on trivial source words. |
 | §4.3 | [Characters](S4Undecidability/Characters.lean), [Attach](S4Undecidability/Attach.lean) | Initial characters, and the one-step amalgam with injective maps and character extension. |
+| §4.3 | [Tower](S4Undecidability/Tower.lean), [Last](S4Undecidability/Last.lean), [SixModel](S4Undecidability/SixModel.lean) | Theorem 4.1(ii) for the path, assuming infinite order of the six distinguished filling generators. The iterated amalgam preserves K. |
 | §5 | [Path](S4Undecidability/Path.lean) | Lemma 5.2 for presented groups, specialized to the five vertices in `lemma_5_2`. The infinite-order branch uses a permutation model rather than the paper's normal-form argument. See the combined reduction below. |
 | §6 | [Support](S4Undecidability/Support.lean) | Diagonal conjugators, no overlap modulo 179, and the lifting and clearing argument of Proposition 6.2 given the paired coordinates and support conditions. See also the code basis below. |
 | §6 | [Fresh](S4Undecidability/Fresh.lean), [Placement](S4Undecidability/Placement.lean), [Code](S4Undecidability/Code.lean) | Equation (6.2), the finite table including empty positions, and Lemma 6.1 by a permutation decoder, for arbitrary positive run lengths. |
@@ -28,11 +29,27 @@ This is a partial formalization, not a proof or refutation of the main theorem.
 | §7 | [Symmetry](S4Undecidability/Symmetry.lean), [Model](S4Undecidability/Model.lean), [Three](S4Undecidability/Three.lean), [Exponents](S4Undecidability/Exponents.lean) | The five-fold amalgam action, the semidirect model, the presentation of B, and the commutator-subgroup condition. |
 | §§5–8 | [Reduction](S4Undecidability/Reduction.lean), [WordMap](S4Undecidability/WordMap.lean) | Both parts of Lemma 7.2; computable reductions on signed lists to B and K; triviality versus infinite order in K. |
 
+**Six-factor result:** [Family](S4Undecidability/Family.lean) and
+[Promise](S4Undecidability/Promise.lean) give a computable family of presentations
+on 24 available letters. Every output is perfect, unconditionally. Assuming the
+six order facts in `Family.Orders`, triviality of the output is equivalent to
+triviality of the input word, and the same K embeds in every negative case.
+Given a small source presentation with unsolvable word problem, even a partial
+algorithm promised only perfect presentations cannot decide their triviality.
+`Family.transfer` isolates the additional requirements for a topological target;
+it does not construct a triangulation.
+
+**Proof detail:** In the attachment induction we take the centralizer of the
+current vertex intersected with the kernel of its character instead of the
+generated subgroup (4.5). This larger subgroup contains the required elements
+and meets the cyclic group trivially. Characters for vertices not yet attached
+still extend. The last attachment uses projections of the embedded K × ℤ instead.
+
 **Combined statement:** `Reduction.small_presentation` applies to any fixed finite
 presentation on a Primcodable alphabet with at most 21 generators plus relators.
 No seven-generator limit is needed for the permutation proof of Lemma 6.1.
 This gives the reduction in Proposition 5.1, not the existence of the undecidable
-source. That input, the embedding direction of Theorem 4.1 and the geometric
+source. That input, the six order facts (proved here from lift data), and the geometric
 realization and recognition pipeline remain open.
 
 ## Verification
