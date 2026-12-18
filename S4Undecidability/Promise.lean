@@ -8,7 +8,7 @@ No uniformity in the choice of the fixed small presentation is assumed.
 An algorithm on a promise may diverge outside the promised class.
 -/
 
-public section
+@[expose] public section
 
 namespace S4Undecidability
 

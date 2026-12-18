@@ -66,3 +66,7 @@ open S4Undecidability
 #print axioms RecognizableOn.pullback
 #print axioms Family.transfer
 #print axioms Family.perfect_promise
+#print axioms Source.bound
+#print axioms Source.path_finite
+#print axioms Source.algebraic_alternative
+#print axioms Source.no_recognizer

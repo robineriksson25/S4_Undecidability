@@ -11,7 +11,7 @@ six filling groups. The latter follows from the geometric lift data of §3.
 Nothing here assumes a homeomorphism recognizer on malformed inputs.
 -/
 
-public section
+@[expose] public section
 
 namespace S4Undecidability.Family
 

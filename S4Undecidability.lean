@@ -18,3 +18,4 @@ public import S4Undecidability.Presentation
 public import S4Undecidability.Characters
 public import S4Undecidability.Attach
 public import S4Undecidability.Promise
+public import S4Undecidability.Source

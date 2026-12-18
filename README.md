@@ -29,6 +29,22 @@ This is a partial formalization, not a proof or refutation of the main theorem.
 | §7 | [Symmetry](S4Undecidability/Symmetry.lean), [Model](S4Undecidability/Model.lean), [Three](S4Undecidability/Three.lean), [Exponents](S4Undecidability/Exponents.lean) | The five-fold amalgam action, the semidirect model, the presentation of B, and the commutator-subgroup condition. |
 | §§5–8 | [Reduction](S4Undecidability/Reduction.lean), [WordMap](S4Undecidability/WordMap.lean) | Both parts of Lemma 7.2; computable reductions on signed lists to B and K; triviality versus infinite order in K. |
 
+**Entry point:** [Source.algebraic_alternative](S4Undecidability/Source.lean)
+packages the fixed finitely presented K, both unsolvable word problems, and the
+computable family with its two branches. It is conditional on exactly two named
+inputs, not a proof of their existence:
+
+- `Source.ThreeNine`: a presentation on three generators with nine relator slots
+  and unsolvable word problem. We checked the equivalence of this input with the
+  [Kegel–Li–Ren statement](https://github.com/32805433/Adian-Rabin/blob/fb4a401e8fbdba36e7b35c11fde2baa15592e185/GroupUndecidability.lean#L6)
+  by typechecking both directions against the
+  [signed-list definitions](https://github.com/32805433/Adian-Rabin/blob/fb4a401e8fbdba36e7b35c11fde2baa15592e185/Challenge.lean#L5)
+  alone, without importing their challenge placeholders. Their proof (Lean 4.33.0)
+  has not been ported or replayed in this project.
+- `Family.Orders`: the distinguished element in each of the six explicit filling
+  groups has infinite order. `Family.orders_of_lifts` suffices once the line
+  actions in §3 have been constructed.
+
 **Six-factor result:** [Family](S4Undecidability/Family.lean) and
 [Promise](S4Undecidability/Promise.lean) give a computable family of presentations
 on 24 available letters. Every output is perfect, unconditionally. Assuming the
