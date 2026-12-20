@@ -70,3 +70,12 @@ open S4Undecidability
 #print axioms Source.path_finite
 #print axioms Source.algebraic_alternative
 #print axioms Source.no_recognizer
+#print axioms Triangle.matrices
+#print axioms Projective.act_mul
+#print axioms Cyclic.good
+#print axioms Unwrap.lift_exists
+#print axioms Unwrap.eq_deck_zpow
+#print axioms Action.lifts
+#print axioms Action.vertex
+#print axioms Action.orders
+#print axioms Action.no_recognizer
