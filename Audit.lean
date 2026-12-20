@@ -1,4 +1,5 @@
 import S4Undecidability
+import Algebraic
 
 /-! Print the transitive axioms of the main results. Run with `lake env lean Audit.lean`. -/
 
@@ -79,3 +80,8 @@ open S4Undecidability
 #print axioms Action.vertex
 #print axioms Action.orders
 #print axioms Action.no_recognizer
+
+#print axioms Undecidability.Host.exists_threeNineHost
+#print axioms Algebraic.source
+#print axioms Algebraic.alternative
+#print axioms Algebraic.no_recognizer

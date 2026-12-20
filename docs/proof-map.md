@@ -117,12 +117,12 @@ Checked the pinned sources, not just latest documentation. Paths below are relat
 | Decision problems | `Computability/Reduce`, `Partrec`, `Halting`, `Primrec/List` | Partial algorithms total only on promised inputs; no reduction to mere classical Decidable |
 | Spaces | `AlgebraicTopology/FundamentalGroupoid`, `SingularHomology`, `SimplicialComplex/Basic` | No complete surgery/triangulation recognition pipeline found. `Geometry/Manifold/PoincareConjecture` points to wanted statements, not a proof of Freedman |
 
-**External reuse candidate.** [Kegel–Li–Ren §1.6](https://arxiv.org/pdf/2609.10461v1#page=4)
-and their [Adian–Rabin repository](https://github.com/32805433/Adian-Rabin) report
-`Undecidability.exists_three_generator_nine_relator_group_with_unsolvable_word_problem`.
-Three generators and nine relators meet both §6 bounds. Before reuse, pin a revision,
-check the exact statement and encodings, toolchain, license, and transitive axioms,
-and replay the proof. It is **not** imported here. The external
+**External source used.** [Kegel–Li–Ren §1.6](https://arxiv.org/pdf/2609.10461v1#page=4)
+and the [pinned, MIT-licensed source](../vendor/AdianRabin/README.md) supply the
+three-generator, nine-relator presentation via `Undecidability.Host.exists_threeNineHost`.
+See [Algebraic.lean](../Algebraic.lean) for the checked application on signed words.
+The separate [OpenAI sphere recognition review](sphere-recognition.md) concerns
+the smooth recognition step, not the group reduction. The external
 [computational-paths van Kampen work](https://zenodo.org/records/21779002) also
 requires a comparison with the actual spaces and hypotheses in §2.
 

@@ -1,6 +1,6 @@
 name = "S4_undecidability"
 version = "0.1.0"
-defaultTargets = ["S4Undecidability"]
+defaultTargets = ["S4Undecidability", "Algebraic"]
 
 [[lean_lib]]
 name = "S4Undecidability"
@@ -9,3 +9,16 @@ name = "S4Undecidability"
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.37.0"
+
+# This upstream library predates Lean's module system. Keep the compatibility
+# setting confined to it and its bridge, not the main proof library.
+[[lean_lib]]
+name = "GroupUndecidability"
+srcDir = "vendor/AdianRabin"
+# Keep upstream pre-4.37 spelling; do not repeat deprecation diagnostics downstream.
+leanOptions = { linter.deprecated = false }
+allowNonModules = true
+
+[[lean_lib]]
+name = "Algebraic"
+allowNonModules = true

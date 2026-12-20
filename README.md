@@ -30,28 +30,23 @@ This is a partial formalization, not a proof or refutation of the main theorem.
 | §7 | [Symmetry](S4Undecidability/Symmetry.lean), [Model](S4Undecidability/Model.lean), [Three](S4Undecidability/Three.lean), [Exponents](S4Undecidability/Exponents.lean) | The five-fold amalgam action, the semidirect model, the presentation of B, and the commutator-subgroup condition. |
 | §§5–8 | [Reduction](S4Undecidability/Reduction.lean), [WordMap](S4Undecidability/WordMap.lean) | Both parts of Lemma 7.2; computable reductions on signed lists to B and K; triviality versus infinite order in K. |
 
-**Entry point:** [Source.algebraic_alternative](S4Undecidability/Source.lean)
-packages the fixed finitely presented K, both unsolvable word problems, and the
-computable family with its two branches. It uses two named inputs:
+**Algebraic entry point:** [Algebraic.lean](Algebraic.lean) proves
+`Algebraic.alternative` and `Algebraic.no_recognizer` without any remaining
+hypotheses. On the fixed 24-letter alphabet, every generated presentation is
+perfect and is trivial exactly for trivial source words. A single finitely
+presented group K with unsolvable word problem embeds in every negative case.
+No partial algorithm can decide triviality even when required to halt and be
+correct only on perfect presentations. This result is **not** yet about manifolds.
 
-- `Source.ThreeNine`: a presentation on three generators with nine relator slots
-  and unsolvable word problem. We checked the equivalence of this input with the
-  [Kegel–Li–Ren statement](https://github.com/32805433/Adian-Rabin/blob/fb4a401e8fbdba36e7b35c11fde2baa15592e185/GroupUndecidability.lean#L6)
-  by typechecking both directions against the
-  [signed-list definitions](https://github.com/32805433/Adian-Rabin/blob/fb4a401e8fbdba36e7b35c11fde2baa15592e185/Challenge.lean#L5)
-  alone, without importing their challenge placeholders. Their proof (Lean 4.33.0)
-  has not been ported or replayed in this project.
-- `Family.Orders`: the distinguished element in each of the six explicit filling
-  groups has infinite order. [Action.orders](S4Undecidability/Action.lean) proves this without extra hypotheses. We use the lexicographic order on integer-indexed copies of the cut projective line. This avoids assuming a homeomorphism with the real line; only the order properties are needed.
+The [source interface](S4Undecidability/Source.lean) separates two inputs:
 
-**Six-factor result:** [Family](S4Undecidability/Family.lean) and
-[Promise](S4Undecidability/Promise.lean) give a computable family of presentations
-on 24 available letters. Every output is perfect, unconditionally. With the six order facts proved, triviality of the output is equivalent to
-triviality of the input word, and the same K embeds in every negative case.
-Given a small source presentation with unsolvable word problem, even a partial
-algorithm promised only perfect presentations cannot decide their triviality.
-`Family.transfer` isolates the additional requirements for a topological target;
-it does not construct a triangulation.
+- `Source.ThreeNine` is proved from the [Kegel–Li–Ren source](vendor/AdianRabin/README.md)
+  by importing the actual host construction, not the challenge statements.
+  The two signed-word predicates agree by definition.
+- `Family.Orders` follows from [Action.orders](S4Undecidability/Action.lean).
+  The distinguished elements have infinite order for all six filling groups.
+  Integer-indexed copies of the cut projective line give an ordered lift;
+  we do not need to assume a homeomorphism of that order with the real line.
 
 **Proof detail:** In the attachment induction we take the centralizer of the
 current vertex intersected with the kernel of its character instead of the
@@ -62,14 +57,13 @@ still extend. The last attachment uses projections of the embedded K × ℤ inst
 **Combined statement:** `Reduction.small_presentation` applies to any fixed finite
 presentation on a Primcodable alphabet with at most 21 generators plus relators.
 No seven-generator limit is needed for the permutation proof of Lemma 6.1.
-This gives the reduction in Proposition 5.1, not the existence of the undecidable
-source. That input and the geometric
-realization and recognition pipeline remain open.
+The three-generator, nine-relator input meets the bound even with repeated
+relator slots. The geometric realization and recognition pipeline remain open.
 
 ## Verification
 
 Use the pinned Lean and Mathlib releases. In a fresh checkout, run
-`lake exe cache get` before building. The default target is the proof library.
+`lake exe cache get` before building. The default build includes the core library and the external source bridge.
 
 ```sh
 lake build
