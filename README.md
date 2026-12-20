@@ -13,6 +13,7 @@ This is a partial formalization, not a proof or refutation of the main theorem.
 | Paper | Lean | Scope |
 |---|---|---|
 | §2 | [Summand](S4Undecidability/Summand.lean) | Fundamental group of S¹ × Y, via arbitrary positive circle period and winding number. Not connected sum or surgery yet. |
+| §2 | [IsoCert](S4Undecidability/IsoCert.lean) | A pair of word substitutions, lists of signed conjugates proving the relators, and generator round trips are necessary and sufficient for presentation isomorphism. Proposed proofs can be checked by free reduction. |
 | §3 | [Surgery](S4Undecidability/Surgery.lean) | Generation by differences (3.1), also in homomorphic images, and the central power, from the filling relations, generation and sign condition. See the lift argument below. |
 | §3 | [Lift](S4Undecidability/Lift.lean) | The seven-relator presentation, integral corrections, parity, and infinite orders of h and f conditional on the specified lift data. The next row discharges the lift hypothesis. |
 | §3 | [Triangle](S4Undecidability/Triangle.lean), [Projective](S4Undecidability/Projective.lean), [Cyclic](S4Undecidability/Cyclic.lean), [Unwrap](S4Undecidability/Unwrap.lean), [Action](S4Undecidability/Action.lean) | Matrix periods, projective action, cyclic order, ordered lifts and infinite order for all primes q ≥ 7. The geometric realization as π₁ of a smooth homology three-sphere is separate. |
@@ -79,7 +80,7 @@ The following are **hypotheses, not implemented constructions**:
    exists for each six-factor presentation, and that every accepted certificate
    yields a promised space with the correct fundamental group. This includes
    the manifold realization in Lemma 3.1, surgery and homology in Proposition 2.1,
-   the PL link conditions, and the presentation-isomorphism certificates.
+   the PL link conditions, and a uniform computability proof on codes for the presentation-isomorphism checker. The finite-type Decidable instance in IsoCert is not by itself such a proof.
 2. Show that each simply connected promised output is homeomorphic to S⁴.
    The [OpenAI results](docs/sphere-recognition.md) offer a route for smooth
    representatives; matching those hypotheses to the actual search outputs

@@ -90,3 +90,6 @@ open S4Undecidability
 #print axioms Certificate.simply_connected
 #print axioms Recognition.alternative
 #print axioms Recognition.no_recognizer
+#print axioms IsoCert.sound
+#print axioms IsoCert.complete
+#print axioms IsoCert.certificate_iff
