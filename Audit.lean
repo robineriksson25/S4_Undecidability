@@ -85,3 +85,8 @@ open S4Undecidability
 #print axioms Algebraic.source
 #print axioms Algebraic.alternative
 #print axioms Algebraic.no_recognizer
+
+#print axioms Certificate.Search.run
+#print axioms Certificate.simply_connected
+#print axioms Recognition.alternative
+#print axioms Recognition.no_recognizer

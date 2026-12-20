@@ -1,4 +1,4 @@
-import S4Undecidability.Action
+import S4Undecidability.Certificate
 import GroupUndecidability.Host.Existence
 
 /-!
@@ -38,3 +38,33 @@ theorem no_recognizer : ¬ RecognizableOn Family.Perfect Family.Trivial :=
   Action.no_recognizer source
 
 end S4Undecidability.Algebraic
+
+namespace S4Undecidability.Recognition
+
+open WordMap Family Certificate
+
+variable {Y : Type} [Primcodable Y] {T : Y → Type} [∀ y, TopologicalSpace (T y)]
+    {promise : Y → Prop} (s : Search T promise)
+    (classify : ∀ y, promise y → SimplyConnectedSpace (T y) → Nonempty (T y ≃ₜ Sphere4))
+
+include s classify
+
+/-- Theorem 1.2 conditional on the search certificates and geometric classification.
+The same finitely presented K embeds in every negative output. -/
+theorem alternative :
+    ∃ (p : Source.Slots) (k : Set (FreeGroup PathSystem.Vertex)) (f : Words (Fin 3) → Y),
+      ¬ ComputablePred (wordProblem (Source.relations p)) ∧
+      k.Finite ∧ ¬ ComputablePred (wordProblem k) ∧ Computable f ∧
+      ∀ w, promise (f w) ∧
+        (wordProblem (Source.relations p) w ↔ Nonempty (T (f w) ≃ₜ Sphere4)) ∧
+        (¬ wordProblem (Source.relations p) w →
+          ∃ x : T (f w), ∃ j : PresentedGroup k →* FundamentalGroup (T (f w)) x,
+            Function.Injective j) :=
+  Certificate.alternative Algebraic.source s Sphere4 classify
+
+/-- The remaining inputs to Theorem 1.1 are explicit; no recognition or
+termination guarantee on malformed complexes is needed. -/
+theorem no_recognizer : ¬ RecognizableOn promise (fun y => Nonempty (T y ≃ₜ Sphere4)) :=
+  Certificate.no_recognizer Algebraic.source s Sphere4 classify
+
+end S4Undecidability.Recognition

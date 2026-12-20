@@ -20,3 +20,4 @@ public import S4Undecidability.Attach
 public import S4Undecidability.Promise
 public import S4Undecidability.Source
 public import S4Undecidability.Action
+public import S4Undecidability.Certificate

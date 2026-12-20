@@ -60,6 +60,33 @@ No seven-generator limit is needed for the permutation proof of Lemma 6.1.
 The three-generator, nine-relator input meets the bound even with repeated
 relator slots. The geometric realization and recognition pipeline remain open.
 
+## What remains for sphere recognition
+
+[Certificate.lean](S4Undecidability/Certificate.lean) and the `Recognition`
+namespace in [Algebraic.lean](Algebraic.lean) give conditional forms of
+Theorems 1.2 and 1.1 for the standard unit sphere in ℝ⁵. The search uses
+the least certificate after composing the verifier with the presentation
+algorithm. Thus the search must terminate only on the constructed family.
+The empty input gives a simply connected output; classifying that one output
+also proves that the target is simply connected. This supplies the reverse
+direction of the recognition criterion without an additional sphere theorem.
+
+The following are **hypotheses, not implemented constructions**:
+
+1. Instantiate the code type, realization and promise with finite PL complexes
+   triangulating closed connected oriented integral homology four-spheres.
+   Supply a computable certificate checker and extractor. Prove that a certificate
+   exists for each six-factor presentation, and that every accepted certificate
+   yields a promised space with the correct fundamental group. This includes
+   the manifold realization in Lemma 3.1, surgery and homology in Proposition 2.1,
+   the PL link conditions, and the presentation-isomorphism certificates.
+2. Show that each simply connected promised output is homeomorphic to S⁴.
+   The [OpenAI results](docs/sphere-recognition.md) offer a route for smooth
+   representatives; matching those hypotheses to the actual search outputs
+   and checking the imported proof are still open.
+
+Corollary 1.3, concerning other fixed four-manifolds, is a separate step.
+
 ## Verification
 
 Use the pinned Lean and Mathlib releases. In a fresh checkout, run
