@@ -27,3 +27,4 @@ public import S4Undecidability.KillLoop
 public import S4Undecidability.Gluing
 public import S4Undecidability.Pieces
 public import S4Undecidability.Homology
+public import S4Undecidability.Tube

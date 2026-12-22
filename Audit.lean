@@ -105,3 +105,13 @@ open S4Undecidability
 #print axioms Homology.abelianization_trivial
 #print axioms Homology.second_vanishes
 #print axioms Homology.middle_vanishes
+
+#print axioms Spheres.two_open_sets
+#print axioms Spheres.simply_connected
+#print axioms Spheres.two
+#print axioms Spheres.three
+#print axioms Spheres.four
+#print axioms Tube.based_bijective
+#print axioms Tube.old_tube
+#print axioms Tube.new_tube
+#print axioms Tube.generator

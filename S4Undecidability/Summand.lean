@@ -18,7 +18,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- Split the two loop coordinates. Prove bijectivity on the underlying arrows
 of the fundamental groupoid; the homomorphism laws come from functoriality. -/
-def split (x : X) (y : Y) :
+@[expose] def split (x : X) (y : Y) :
     FundamentalGroup (X × Y) (x,y) ≃* FundamentalGroup X x × FundamentalGroup Y y := by
   let f : FundamentalGroup (X × Y) (x,y) →* FundamentalGroup X x × FundamentalGroup Y y :=
     (FundamentalGroup.map (ContinuousMap.fst : C(X × Y, X)) (x,y)).prod
@@ -41,6 +41,10 @@ def split (x : X) (y : Y) :
       exact Path.Homotopic.projLeft_prod a.toPath b.toPath
     · apply CategoryTheory.End.ext
       exact Path.Homotopic.projRight_prod a.toPath b.toPath
+
+theorem split_fst (x : X) (y : Y) (p : FundamentalGroup (X × Y) (x,y)) :
+    (split x y p).1 = FundamentalGroup.map (ContinuousMap.fst : C(X × Y, X)) (x,y) p :=
+  rfl
 
 /-- For a circle of positive period p, each S¹ × Y contributes ℤ × π₁(Y). -/
 def circleProduct {p : ℝ} [Fact (0 < p)] (x : AddCircle p) (y : Y) :
