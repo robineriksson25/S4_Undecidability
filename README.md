@@ -17,6 +17,7 @@ This is a partial formalization, not a proof or refutation of the main theorem.
 | §2 | [Eliminate](S4Undecidability/Eliminate.lean), [KillLoop](S4Undecidability/KillLoop.lean) | Eliminate all six circle generators by mutually inverse maps. A binary pushout with trivial side is a quotient even for noninjective overlap maps. |
 | §2 | [Homology](S4Undecidability/Homology.lean) | Perfectness kills the abelianization for every output. Given χ = 2, endpoint and duality identifications, finite generation and the H₁ comparison, all middle homology vanishes, including torsion. |
 | §2 | [Spheres](S4Undecidability/Spheres.lean), [Tube](S4Undecidability/Tube.lean) | Simple connectivity of the standard spheres in dimensions ≥ 2. For the model surgery pieces, the boundary map into the old tube is bijective on π₁, the new tube has trivial π₁, and the overlap is cyclic. |
+| §2 | [Collar](S4Undecidability/Collar.lean), [Puncture](S4Undecidability/Puncture.lean) | Open tube and collar versions; capping a punctured piece preserves π₁. The connected sum and surgery calculation now needs charts, the three-manifold group identifications, and the attaching classes, not an assumed π₁ calculation for the exterior. |
 | §2 | [IsoCert](S4Undecidability/IsoCert.lean) | A pair of word substitutions, lists of signed conjugates proving the relators, and generator round trips are necessary and sufficient for presentation isomorphism. Proposed proofs can be checked by free reduction. |
 | §3 | [Surgery](S4Undecidability/Surgery.lean) | Generation by differences (3.1), also in homomorphic images, and the central power, from the filling relations, generation and sign condition. See the lift argument below. |
 | §3 | [Lift](S4Undecidability/Lift.lean) | The seven-relator presentation, integral corrections, parity, and infinite orders of h and f conditional on the specified lift data. The next row discharges the lift hypothesis. |
@@ -84,7 +85,7 @@ The following are **hypotheses, not implemented constructions**:
    exists for each six-factor presentation, and that every accepted certificate
    yields a promised space with the correct fundamental group. This includes
    the manifold realization in Lemma 3.1, surgery and homology in Proposition 2.1
-   (including the passage from model pieces to actual open collars),
+   (including existence of disjoint framed representatives, construction of the open covers and charts, and identification of the boundary classes),
    the PL link conditions, and a uniform computability proof on codes for the presentation-isomorphism checker. The finite-type Decidable instance in IsoCert is not by itself such a proof.
 2. Show that each simply connected promised output is homeomorphic to S⁴.
    The [OpenAI results](docs/sphere-recognition.md) offer a route for smooth

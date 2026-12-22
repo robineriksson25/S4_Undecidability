@@ -115,3 +115,14 @@ open S4Undecidability
 #print axioms Tube.old_tube
 #print axioms Tube.new_tube
 #print axioms Tube.generator
+
+#print axioms Collar.chart_bijective
+#print axioms Collar.before_map
+#print axioms Collar.generates
+#print axioms Collar.surgery
+#print axioms Puncture.neck_sc
+#print axioms Puncture.capEquiv
+#print axioms Puncture.SumCharts.center_trivial
+#print axioms Puncture.SumCharts.side
+#print axioms Puncture.SumCharts.start
+#print axioms Puncture.SumCharts.surgery

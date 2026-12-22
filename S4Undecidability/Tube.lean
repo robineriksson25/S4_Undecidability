@@ -28,7 +28,7 @@ section Product
 variable {A B C : Type} [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C]
 
 /-- Projection onto the first coordinate forgets a simply connected factor. -/
-def projection (a : A) (b : B) [SimplyConnectedSpace B] :
+@[expose] def projection (a : A) (b : B) [SimplyConnectedSpace B] :
     FundamentalGroup (A × B) (a,b) ≃* FundamentalGroup A a := by
   apply MulEquiv.ofBijective (FundamentalGroup.map (ContinuousMap.fst : C(A × B, A)) (a,b))
   constructor

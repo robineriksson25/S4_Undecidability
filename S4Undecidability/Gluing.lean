@@ -79,7 +79,7 @@ variable {A : Type} [Group A] (e : P.CenterGroup ≃* A) (w : ι → A)
 
 /-- The boundary generators may be chosen with either orientation, and the
 choice of base paths is absorbed by conjugacy. -/
-def Boundaries : Prop :=
+@[expose] def Boundaries : Prop :=
   ∀ i, ∃ c : P.OverlapGroup i P.preferred, zpowers c = ⊤ ∧
     IsConj (w i) (e (P.left i P.preferred c))
 
