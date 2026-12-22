@@ -93,3 +93,15 @@ open S4Undecidability
 #print axioms IsoCert.sound
 #print axioms IsoCert.complete
 #print axioms IsoCert.certificate_iff
+
+#print axioms OAI.AlgebraicTopology.VanKampen.StarCover.mapping
+#print axioms Eliminate.equivalence
+#print axioms KillLoop.pushoutCyclicEquiv
+#print axioms Gluing.exterior_bijective
+#print axioms Gluing.filled
+#print axioms Gluing.six
+#print axioms Pieces.free_product
+#print axioms Pieces.surgery
+#print axioms Homology.abelianization_trivial
+#print axioms Homology.second_vanishes
+#print axioms Homology.middle_vanishes

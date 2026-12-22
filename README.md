@@ -12,7 +12,10 @@ This is a partial formalization, not a proof or refutation of the main theorem.
 
 | Paper | Lean | Scope |
 |---|---|---|
-| §2 | [Summand](S4Undecidability/Summand.lean) | Fundamental group of S¹ × Y, via arbitrary positive circle period and winding number. Not connected sum or surgery yet. |
+| §2 | [Summand](S4Undecidability/Summand.lean) | Fundamental group of S¹ × Y, via arbitrary positive circle period and winding number. |
+| §2 | [Gluing](S4Undecidability/Gluing.lean), [Pieces](S4Undecidability/Pieces.lean) | Using [OpenAI's van Kampen theorem](vendor/OpenAIMath/README.md), compute π₁ from connected-sum and surgery covers with specified local groups and boundary data. Existence of these geometric covers is not proved. |
+| §2 | [Eliminate](S4Undecidability/Eliminate.lean), [KillLoop](S4Undecidability/KillLoop.lean) | Eliminate all six circle generators by mutually inverse maps. A binary pushout with trivial side is a quotient even for noninjective overlap maps. |
+| §2 | [Homology](S4Undecidability/Homology.lean) | Perfectness kills the abelianization for every output. Given χ = 2, endpoint and duality identifications, finite generation and the H₁ comparison, all middle homology vanishes, including torsion. |
 | §2 | [IsoCert](S4Undecidability/IsoCert.lean) | A pair of word substitutions, lists of signed conjugates proving the relators, and generator round trips are necessary and sufficient for presentation isomorphism. Proposed proofs can be checked by free reduction. |
 | §3 | [Surgery](S4Undecidability/Surgery.lean) | Generation by differences (3.1), also in homomorphic images, and the central power, from the filling relations, generation and sign condition. See the lift argument below. |
 | §3 | [Lift](S4Undecidability/Lift.lean) | The seven-relator presentation, integral corrections, parity, and infinite orders of h and f conditional on the specified lift data. The next row discharges the lift hypothesis. |

@@ -22,3 +22,8 @@ public import S4Undecidability.Source
 public import S4Undecidability.Action
 public import S4Undecidability.Certificate
 public import S4Undecidability.IsoCert
+public import S4Undecidability.Eliminate
+public import S4Undecidability.KillLoop
+public import S4Undecidability.Gluing
+public import S4Undecidability.Pieces
+public import S4Undecidability.Homology

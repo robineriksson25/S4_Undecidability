@@ -22,3 +22,7 @@ allowNonModules = true
 [[lean_lib]]
 name = "Algebraic"
 allowNonModules = true
+
+[[lean_lib]]
+name = "OAI"
+srcDir = "vendor/OpenAIMath"
