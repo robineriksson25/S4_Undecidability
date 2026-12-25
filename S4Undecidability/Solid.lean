@@ -89,7 +89,7 @@ theorem commutes (e : A ≃ₜ Overlap) (v : B ≃ₜ Interior) (f : C(A,B))
   exact (Path.Homotopic.Quotient.map_comp (p := z.toPath)
     (f := f) (g := Collar.angular v)).symm
 
-def meridian (e : A ≃ₜ Overlap) (x : A) : Loops A x :=
+@[expose] def meridian (e : A ≃ₜ Overlap) (x : A) : Loops A x :=
   (coordinates e x).symm (1, Multiplicative.ofAdd 1)
 
 theorem boundary (e : A ≃ₜ Overlap) (v : B ≃ₜ Interior) (f : C(A,B))

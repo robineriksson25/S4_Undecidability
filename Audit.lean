@@ -135,3 +135,11 @@ open S4Undecidability
 #print axioms Solid.commutes
 #print axioms Solid.boundary
 #print axioms Solid.group_of_charts
+
+#print axioms Attaching.glue
+#print axioms Attaching.filling
+#print axioms Attaching.primitive
+#print axioms Attaching.windings
+#print axioms Attaching.reads_slope
+#print axioms Attaching.inCollar_meridian
+#print axioms Attaching.group_of_gluing
