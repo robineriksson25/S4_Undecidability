@@ -126,3 +126,12 @@ open S4Undecidability
 #print axioms Puncture.SumCharts.side
 #print axioms Puncture.SumCharts.start
 #print axioms Puncture.SumCharts.surgery
+
+#print axioms Dehn.presentation
+#print axioms Pants.surjective
+#print axioms Pants.kernel
+#print axioms Pants.rels
+#print axioms Pants.filling_group
+#print axioms Solid.commutes
+#print axioms Solid.boundary
+#print axioms Solid.group_of_charts

@@ -29,3 +29,4 @@ public import S4Undecidability.Pieces
 public import S4Undecidability.Homology
 public import S4Undecidability.Tube
 public import S4Undecidability.Puncture
+public import S4Undecidability.Solid

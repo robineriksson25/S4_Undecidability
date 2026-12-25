@@ -71,7 +71,7 @@ private theorem comp_map (f : C(A,B)) (g : C(B,D)) (x : A) :
   exact Path.Homotopic.Quotient.map_comp (p := z.toPath) (f := f) (g := g)
 
 /-- The angular map in a chart with simply connected fibers. -/
-def angular (e : A ≃ₜ (AddCircle (1 : ℝ) × B)) : C(A,AddCircle (1 : ℝ)) :=
+@[expose] def angular (e : A ≃ₜ (AddCircle (1 : ℝ) × B)) : C(A,AddCircle (1 : ℝ)) :=
   ContinuousMap.fst.comp e.toContinuousMap
 
 theorem angular_bijective [SimplyConnectedSpace B]
