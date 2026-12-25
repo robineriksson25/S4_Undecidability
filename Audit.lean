@@ -143,3 +143,8 @@ open S4Undecidability
 #print axioms Attaching.reads_slope
 #print axioms Attaching.inCollar_meridian
 #print axioms Attaching.group_of_gluing
+
+#print axioms Seams.cuff_path
+#print axioms Seams.boundary_relation
+#print axioms Seams.free_basis
+#print axioms Seams.filled
