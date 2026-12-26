@@ -148,3 +148,12 @@ open S4Undecidability
 #print axioms Seams.boundary_relation
 #print axioms Seams.free_basis
 #print axioms Seams.filled
+
+#print axioms Solid.center_coordinates
+#print axioms Plane.domain_eq
+#print axioms Plane.open_domain
+#print axioms Plane.contract_patch
+#print axioms Plane.contract_strip
+#print axioms Plane.cover
+#print axioms Plane.marked
+#print axioms Plane.filled

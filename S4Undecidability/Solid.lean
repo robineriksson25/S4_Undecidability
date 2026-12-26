@@ -126,16 +126,43 @@ structure Charts where
   angle : ∀ i, (Collar.angular (tube i)).comp (P.rightInclusion i P.preferred) =
     Collar.angular (collar i)
 
-/-- The center chart and the fundamental group of the surface give the
-four-letter presentation before filling. -/
+/-- Unlike the noncommutative surface group, the circle group admits an
+order-preserving identification of opposite groups without inverting the
+underlying loop. Cancel the inversion introduced by the product conversion. -/
+private def reverseWinding : Z ≃* Z where
+  toFun z := z⁻¹
+  invFun z := z⁻¹
+  left_inv := inv_inv
+  right_inv := inv_inv
+  map_mul' x y := by rw [mul_inv_rev, mul_comm]
+
+/-- The surface marking already reads a Mathlib loop via its inverse in
+traversal order (Seams.surface). Use the *positive* winding for the fiber. -/
 def center {M : Type} [TopologicalSpace M] (chart : P.U ≃ₜ (M × T))
     (surface : FundamentalGroup M (chart P.center).1 ≃* FreeGroup Bool) :
     Pants.Product ≃* P.CenterGroup := by
   let x := chart P.center
   let intoProduct := MulEquiv.ofBijective _ (Collar.chart_bijective chart P.center)
   let e := (intoProduct.trans (Summand.split x.1 x.2)).trans
-    (surface.prodCongr (AddCircle.windingNumberIso x.2))
+    (surface.prodCongr ((AddCircle.windingNumberIso x.2).trans reverseWinding))
   exact e.symm.trans (MulEquiv.inv' _)
+
+/-- Check both signs on an arbitrary loop, not just on a chosen generator. -/
+theorem center_coordinates {M : Type} [TopologicalSpace M] (chart : P.U ≃ₜ (M × T))
+    (surface : FundamentalGroup M (chart P.center).1 ≃* FreeGroup Bool)
+    (z : P.CenterGroup) :
+    let x := chart P.center
+    let pair := Summand.split x.1 x.2
+      (FundamentalGroup.map chart.toContinuousMap P.center (MulOpposite.unop z))
+    (center P chart surface).symm z =
+      (surface (pair.1)⁻¹, AddCircle.windingNumberIso x.2 pair.2) := by
+  let x := chart P.center
+  let e := (MulEquiv.ofBijective _ (Collar.chart_bijective chart P.center)).trans
+    (Summand.split x.1 x.2)
+  change (surface (e (MulOpposite.unop z)⁻¹).1,
+    (AddCircle.windingNumberIso x.2 (e (MulOpposite.unop z)⁻¹).2)⁻¹) =
+    (surface ((e (MulOpposite.unop z)).1)⁻¹, AddCircle.windingNumberIso x.2 (e (MulOpposite.unop z)).2)
+  rw [map_inv e, Prod.fst_inv, Prod.snd_inv, map_inv, map_inv, inv_inv]
 
 /-- All hypotheses about the maps to the solid tori have been discharged
 by the charts. The input on the center side is the geometric identification
