@@ -168,3 +168,13 @@ open S4Undecidability
 #print axioms Oriented.once_eq
 #print axioms Oriented.peripheral
 #print axioms Oriented.marked_windings
+
+#print axioms Solid.coordinates_slice
+#print axioms EndChart.attach
+#print axioms EndChart.height_eq
+#print axioms EndChart.attach_slice
+#print axioms Peripheral.split_boundary
+#print axioms Peripheral.read_boundary
+#print axioms Transport.compare
+#print axioms Filling.matches_of_transition
+#print axioms Filling.group_of_transition

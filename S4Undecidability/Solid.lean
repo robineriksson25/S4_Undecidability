@@ -54,6 +54,33 @@ def coordinates (e : A ≃ₜ Overlap) (x : A) : Loops A x ≃* Z × Z := by
     (Summand.split z.1 z.2)).trans (first.prodCongr second)
   exact coord.op.trans MulOpposite.opMulEquiv.symm
 
+/-- A torus at constant collar height has precisely the two projected windings.
+Transport the projected paths together with their common basepoint. -/
+theorem coordinates_slice (e : A ≃ₜ Overlap) (u : C(T × T,A)) (t : Band)
+    (hu : ∀ x, e (u x) = (x.1,x.2,t)) (p : Path (0 : T × T) 0) :
+    coordinates e (u 0) (toLoop (Path.Homotopic.Quotient.mk (p.map u.continuous))) =
+      (AddCircle.windingNumberIso (0 : T) (FundamentalGroup.fromPath ⟦p.map continuous_fst⟧),
+       AddCircle.windingNumberIso (0 : T) (FundamentalGroup.fromPath ⟦p.map continuous_snd⟧)) := by
+  let slice : C(T × T,Overlap) := ⟨fun x => (x.1,x.2,t), by fun_prop⟩
+  have he : e (u 0) = slice 0 := hu 0
+  change (AddCircle.windingNumberIso (e (u 0)).1 (FundamentalGroup.fromPath
+      (((Path.Homotopic.Quotient.mk (p.map u.continuous)).map e.toContinuousMap).map
+        ContinuousMap.fst)),
+    AddCircle.windingNumberIso (e (u 0)).2.1 (FundamentalGroup.fromPath
+      ((((Path.Homotopic.Quotient.mk (p.map u.continuous)).map e.toContinuousMap).map
+        ContinuousMap.snd).map ContinuousMap.fst))) = _
+  simp only [← Path.Homotopic.Quotient.mk_map]
+  have he' : (p.map u.continuous).map e.continuous =
+      (p.map slice.continuous).cast he he := by
+    apply Path.ext; funext t; exact hu (p t)
+  let aux (x : Overlap) (l : Path x x) :=
+    (AddCircle.windingNumberIso x.1 (FundamentalGroup.fromPath ⟦l.map continuous_fst⟧),
+     AddCircle.windingNumberIso x.2.1
+       (FundamentalGroup.fromPath ⟦(l.map continuous_snd).map continuous_fst⟧))
+  have cast_eq {x y : Overlap} (h : x = y) (l : Path y y) :
+      aux x (l.cast h h) = aux y l := by subst y; rfl
+  exact (congrArg (aux _) he').trans (cast_eq _ _)
+
 def core (v : B ≃ₜ Interior) (x : B) : Loops B x ≃* Z := by
   have := Collar.ball_contractible 2
   let e := (MulEquiv.ofBijective _ (Collar.angular_bijective v x)).trans
