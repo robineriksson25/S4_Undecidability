@@ -33,3 +33,4 @@ public import S4Undecidability.Solid
 public import S4Undecidability.Attaching
 public import S4Undecidability.Seams
 public import S4Undecidability.Plane
+public import S4Undecidability.Oriented

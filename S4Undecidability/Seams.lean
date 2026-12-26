@@ -31,7 +31,7 @@ def mark : Seam → FreeGroup Bool
   | b => (of false)⁻¹
   | c => (of false * of true)⁻¹
 
-def ends : Port → Seam × Seam
+@[expose] def ends : Port → Seam × Seam
   | .first => (a,b)
   | .second => (b,c)
   | .third => (c,a)

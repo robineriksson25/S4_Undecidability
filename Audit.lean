@@ -157,3 +157,14 @@ open S4Undecidability
 #print axioms Plane.cover
 #print axioms Plane.marked
 #print axioms Plane.filled
+
+#print axioms Cuffs.change_crossing
+#print axioms Cuffs.read_arcs
+#print axioms Cuffs.arc_circle
+#print axioms Cuffs.annuli_disjoint
+#print axioms Cuffs.marked_circles
+#print axioms Polar.chart
+#print axioms Oriented.traverse
+#print axioms Oriented.once_eq
+#print axioms Oriented.peripheral
+#print axioms Oriented.marked_windings
