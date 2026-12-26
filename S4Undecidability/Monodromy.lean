@@ -5,10 +5,10 @@ public import OAI.AlgebraicTopology.PathDescent.Generation
 import Mathlib.Tactic.Ring
 
 /-!
-# Triviality of integral affine monodromy
+# Triviality of rank-one affine monodromy
 
 A perfect fundamental group need not fix an arbitrary discrete fiber. For
-an integral affine line it does: the slopes form an abelian group, and
+a rank-one affine line it does: the slopes form an abelian group, and
 after removing the slopes the translations form another abelian group.
 -/
 
@@ -22,40 +22,30 @@ open OAI.AlgebraicTopology.PathDescent Equiv
 def Perfect (G : Type) [Group G] : Prop :=
   ∀ {A : Type} [CommGroup A] (f : G →* A), ∀ x, f x = 1
 
-def affine : Subgroup (Perm ℤ) where
-  carrier := {p | ∀ x y, p (x + y) = p x + p y - p 0}
-  one_mem' := by intro x y; simp
+variable {R : Type} [CommRing R]
+
+/-- Affine bijections of the coefficient line. Use scaled differences so
+that the inverse law needs no division (even over composite residue rings). -/
+def affine : Subgroup (Perm R) where
+  carrier := {p | ∀ a x y u v : R, p x - p y = a * (p u - p v) ↔ x - y = a * (u - v)}
+  one_mem' := by intro a x y u v; rfl
   mul_mem' := by
-    intro p q hp hq x y
-    change ∀ a b, p (a + b) = p a + p b - p 0 at hp
-    change ∀ a b, q (a + b) = q a + q b - q 0 at hq
-    change p (q (x + y)) = p (q x) + p (q y) - p (q 0)
-    have h := hp (q (x + y)) (q 0)
-    rw [hq, sub_add_cancel, hp] at h
-    rw [hq]; omega
+    intro p q hp hq a x y u v
+    exact (hp a (q x) (q y) (q u) (q v)).trans (hq a x y u v)
   inv_mem' := by
-    intro p hp x y
-    change ∀ a b, p (a + b) = p a + p b - p 0 at hp
-    change p.symm (x + y) = p.symm x + p.symm y - p.symm 0
-    rw [eq_sub_iff_add_eq]
-    apply p.injective
-    rw [hp, hp]
-    simp
+    intro p hp a x y u v
+    simpa using (hp a (p.symm x) (p.symm y) (p.symm u) (p.symm v)).symm
 
-def rate (p : Perm ℤ) := p 1 - p 0
+def rate (p : Perm R) := p 1 - p 0
 
-theorem formula (p : Perm ℤ) (hp : p ∈ affine) (x : ℤ) : p x = rate p * x + p 0 := by
-  change ∀ a b, p (a + b) = p a + p b - p 0 at hp
-  let l : ℤ →+ ℤ := ⟨⟨fun y => p y - p 0, sub_self _⟩, fun a b => by
-    change p (a + b) - p 0 = p a - p 0 + (p b - p 0)
-    rw [hp]; ring⟩
-  have h := map_zsmul l x 1
-  rw [zsmul_eq_mul, mul_one, zsmul_eq_mul, mul_comm] at h
-  exact eq_add_of_sub_eq h
+theorem formula (p : Perm R) (hp : p ∈ affine) (x : R) : p x = rate p * x + p 0 := by
+  apply eq_add_of_sub_eq
+  rw [mul_comm]
+  exact (hp x x 0 1 0).mpr (by simp)
 
-theorem trivial {G : Type} [Group G] (h : Perfect G) (f : G →* Perm ℤ)
+theorem trivial {G : Type} [Group G] (h : Perfect G) (f : G →* Perm R)
     (hf : ∀ x, f x ∈ affine) : f = 1 := by
-  let r : G →* ℤ :=
+  let r : G →* R :=
     { toFun x := rate (f x)
       map_one' := by simp [rate]
       map_mul' := by
@@ -67,7 +57,7 @@ theorem trivial {G : Type} [Group G] (h : Perfect G) (f : G →* Perm ℤ)
   have hr (x) : rate (f x) = 1 :=
     congrArg Units.val (h r.toHomUnits x)
   have he (x) (n) : f x n = n + f x 0 := by rw [formula _ (hf x), hr, one_mul]
-  let t : G →* Multiplicative ℤ :=
+  let t : G →* Multiplicative R :=
     { toFun x := Multiplicative.ofAdd (f x 0)
       map_one' := by simp
       map_mul' := by
@@ -88,20 +78,20 @@ variable {X : Type} [TopologicalSpace X] [PathConnectedSpace X]
 
 /-- Adapted from OAI PathDescent.LocalSections (Apache 2.0): replace
 simple connectivity by affine coordinate changes and perfect π₁. -/
-theorem section_of_perfect (D : LocalTrivializations G ℤ O)
+theorem section_of_perfect (D : LocalTrivializations G R O)
     (ha : ∀ i x, D.localCoordinates i x ∈ affine) (b : X) (hb : Perfect (LoopGroup X b))
-    (a : G b) : ∃ s : ∀ x, G x, s b = a ∧ ∀ i, ∃ c : ℤ, ∀ x : O i,
+    (a : G b) : ∃ s : ∀ x, G x, s b = a ∧ ∀ i, ∃ c : R, ∀ x : O i,
       s x.val = D.branch i x c := by
   let T := D.transportData.glued
   have hm : T.TrivialMonodromy := by
     apply TrivialMonodromy.of_base (a := b)
     apply trivial hb
     intro p
-    apply T.mem_of_cover affine D.isOpen D.cover _ (LoopGroup.pathClass p)
+    apply T.mem_of_cover (affine (R := R)) D.isOpen D.cover _ (LoopGroup.pathClass p)
     intro i γ
     change (D.transportData.glued.pull (D.transportData.incl i)).read γ ∈ affine
     rw [D.transportData.glued_patch]
-    exact affine.mul_mem (affine.inv_mem (ha i (γ 0))) (ha i (γ 1))
+    exact (affine (R := R)).mul_mem (affine.inv_mem (ha i (γ 0))) (ha i (γ 1))
   let L (x : X) := T.eval (chosenPathClass x b)
   have hl (i) (x y : O i) :
       L x = ((D.localCoordinates i x)⁻¹ * D.localCoordinates i y) * L y := by

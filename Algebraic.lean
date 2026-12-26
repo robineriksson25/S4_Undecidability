@@ -1,4 +1,4 @@
-import S4Undecidability.Certificate
+import S4Undecidability.CertifiedHomology
 import GroupUndecidability.Host.Existence
 
 /-!
@@ -66,5 +66,20 @@ theorem alternative :
 termination guarantee on malformed complexes is needed. -/
 theorem no_recognizer : ¬ RecognizableOn promise (fun y => Nonempty (T y ≃ₜ Sphere4)) :=
   Certificate.no_recognizer Algebraic.source s Sphere4 classify
+
+open OAI.AlgebraicTopology.AugmentedSingular
+
+omit classify in
+/-- The base promise can be validity as a PL code. Checking the closed
+manifold, Euler and group data on accepted outputs suffices: the integral
+homology restriction on the recognizer is a conclusion, not a verifier field. -/
+theorem no_recognizer_with_homology
+    (closed : ∀ c n, SurgeryCode c → s.check c n → ClosedFour (T (s.extract n)))
+    (recognition : ∀ y, promise y → FourManifold.IntegralHomologySphere (T y) →
+      SimplyConnectedSpace (T y) → Nonempty (T y ≃ₜ Sphere4)) :
+    ¬ RecognizableOn (fun y => promise y ∧ FourManifold.IntegralHomologySphere (T y))
+      (fun y => Nonempty (T y ≃ₜ Sphere4)) :=
+  Certificate.no_recognizer Algebraic.source (s.withHomology closed) Sphere4
+    (fun y p => recognition y p.1 p.2)
 
 end S4Undecidability.Recognition

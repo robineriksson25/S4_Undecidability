@@ -21,12 +21,22 @@ The proof checks infinite order, the central q-th power, ordinary subgroup
 generation by the differences in (3.1), and triviality of every image in
 which h becomes central.
 
+**Proposition 2.1, conditional geometric realization.** For the six factors
+used in §8, [Realization](S4Undecidability/Realization.lean) takes connected-sum
+and replacement charts, the attaching classes, and compactness and Hausdorff
+separation of the output. It derives a four-dimensional Euclidean atlas, the
+group in (2.1), χ = −10 before and χ = 2 after surgery, and the integral
+homology of S⁴. It does not yet construct those four-dimensional charts.
+
 | Paper | Lean | Scope |
 |---|---|---|
 | §2 | [Summand](S4Undecidability/Summand.lean) | Fundamental group of S¹ × Y, via arbitrary positive circle period and winding number. |
 | §2 | [Gluing](S4Undecidability/Gluing.lean), [Pieces](S4Undecidability/Pieces.lean) | Using [OpenAI's van Kampen theorem](vendor/OpenAIMath/README.md), compute π₁ from connected-sum and surgery covers with specified local groups and boundary data. Existence of these geometric covers is not proved. |
 | §2 | [Eliminate](S4Undecidability/Eliminate.lean), [KillLoop](S4Undecidability/KillLoop.lean) | Eliminate all six circle generators by mutually inverse maps. A binary pushout with trivial side is a quotient even for noninjective overlap maps. |
 | §2 | [Homology](S4Undecidability/Homology.lean) | Perfectness kills the abelianization for every output. Given χ = 2, endpoint and duality identifications, finite generation and the H₁ comparison, all middle homology vanishes, including torsion. |
+| §2 | [FourHomology](S4Undecidability/FourHomology.lean) | Prove the integral homology and orientation criterion for closed path-connected topological four-manifolds with perfect π₁ and rational Euler characteristic two. No comparison or duality hypotheses. Use rational homology plus coefficients modulo every positive integer to rule out torsion. |
+| §2 | [CircleEuler](S4Undecidability/CircleEuler.lean), [SphereEuler](S4Undecidability/SphereEuler.lean), [SurgeryEuler](S4Undecidability/SurgeryEuler.lean) | Compute Euler characteristics by open covers. A finite disjoint family of circle surgeries adds twice its cardinality; the exterior need not come with a finite CW model. |
+| §§2, 8 | [CertifiedHomology](S4Undecidability/CertifiedHomology.lean), [Algebraic](Algebraic.lean) | Strengthen a certificate search with the integral homology promise on its actual outputs, without changing the algorithm or identifying them with the surgery witnesses. |
 | §2 | [Spheres](S4Undecidability/Spheres.lean), [Tube](S4Undecidability/Tube.lean) | Simple connectivity of the standard spheres in dimensions ≥ 2. For the model surgery pieces, the boundary map into the old tube is bijective on π₁, the new tube has trivial π₁, and the overlap is cyclic. |
 | §2 | [Collar](S4Undecidability/Collar.lean), [Puncture](S4Undecidability/Puncture.lean) | Open tube and collar versions; capping a punctured piece preserves π₁. The connected sum and surgery calculation now needs charts, the three-manifold group identifications, and the attaching classes, not an assumed π₁ calculation for the exterior. |
 | §2 | [IsoCert](S4Undecidability/IsoCert.lean) | A pair of word substitutions, lists of signed conjugates proving the relators, and generator round trips are necessary and sufficient for presentation isomorphism. Proposed proofs can be checked by free reduction. |
@@ -105,9 +115,12 @@ The following are **hypotheses, not implemented constructions**:
    Supply a computable certificate checker and extractor. Prove that a certificate
    exists for each six-factor presentation, and that every accepted certificate
    yields a promised space with the correct fundamental group. This includes
-   using the proved three-manifolds of Lemma 3.1 in the four-dimensional surgery and homology calculation of Proposition 2.1
-   (including existence of disjoint framed representatives, construction of the open covers and charts, and identification of the boundary classes),
-   the PL link conditions, and a uniform computability proof on codes for the presentation-isomorphism checker. The finite-type Decidable instance in IsoCert is not by itself such a proof.
+   constructing the connected sum and disjoint framed representatives, proving
+   the attaching classes, and obtaining a closed smooth surgery output.
+   On the PL side we need triangulation, link certification, comparison of
+   simplicial and singular Euler characteristics, and uniform computability
+   on codes for the presentation-isomorphism checker. The finite-type
+   Decidable instance in IsoCert is not by itself such a proof.
 2. Show that each simply connected promised output is homeomorphic to S⁴.
    The [OpenAI results](docs/sphere-recognition.md) offer a route for smooth
    representatives; matching those hypotheses to the actual search outputs

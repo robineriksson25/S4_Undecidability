@@ -8,7 +8,7 @@ public import S4Undecidability.PerfectH1
 
 Adapted from openai/math's LocalOrientations, TopDegree and FourManifold
 (Apache 2.0; see vendor/OpenAIMath/README.md). The extension step now uses
-integral affine monodromy, not simple connectivity. The orientation is given
+rank-one affine monodromy, not simple connectivity. The orientation is given
 by a global class restricting to a generator at every point.
 -/
 
@@ -20,11 +20,11 @@ namespace S4Undecidability.Monodromy
 open OAI.AlgebraicTopology PathDescent AugmentedComplex AugmentedComplex.Subcomplex
 open AugmentedSingular AugmentedSingular.LocalHomology Set Function
 
-variable {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X] [PathConnectedSpace X]
+variable {R : Type} [CommRing R] {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X] [PathConnectedSpace X]
   {m : ℕ} (P : EuclideanAtlas X m) (base : X) (hp : Perfect (LoopGroup X base))
 include P hp
 
-theorem extend {z : ChainGroup ℤ X m} (h : (chain ℤ X).Cycle z) (b : X)
+theorem extend {z : ChainGroup R X m} (h : (chain R X).Cycle z) (b : X)
     (w : PrimitiveTorsor {b} z) :
     ∃ a : PrimitiveTorsor Set.univ z, toLocalHomology (Set.mem_univ b) a = w := by
   have hb : Perfect (LoopGroup X b) := by
@@ -39,37 +39,37 @@ theorem extend {z : ChainGroup ℤ X m} (h : (chain ℤ X).Cycle z) (b : X)
     exact (P' ⟨y, hy⟩).trans (toStalk_restrictClass (hx := hy) _ _).symm)
   exact ⟨Q.choose, (Q.choose_spec b (Set.mem_univ b)).symm.trans e⟩
 
-lemma belowTop (e : 0 < m) : (chain ℤ X).Vanishes m := by
+lemma belowTop (e : 0 < m) : (chain R X).Vanishes m := by
   intro z h
   let x := Classical.arbitrary X
-  let L := (EuclideanAtlas.orientationPatch P x (k := ℤ)).primitiveEquiv h 0
+  let L := (EuclideanAtlas.orientationPatch P x (k := R)).primitiveEquiv h 0
   obtain ⟨a, _⟩ := extend P base hp h x
     (toLocalHomology (P.patch_subset x (P.mem_openPatch x)) L)
   obtain ⟨b, B, rfl⟩ := exists_primitiveClass a
   exact boundary_of_relative_empty e (relativeBoundary_iff_exists_primitive.mpr ⟨b, B⟩)
 
 theorem topRestriction (x : X) : Bijective
-    ((restrictionMap (k := ℤ) (subset_univ {x})).homologyMap (m+1)) := by
+    ((restrictionMap (k := R) (subset_univ {x})).homologyMap (m+1)) := by
   refine ⟨(restrictionMap _).injective_iff.mpr ?_, fun e =>?_⟩
   · intro e E h
-    obtain ⟨z, rfl⟩ := (awayFrom ℤ Set.univ).exists_lift e
+    obtain ⟨z, rfl⟩ := (awayFrom R Set.univ).exists_lift e
     exact isBoundary_of_one_stalk P (x := x) E (by omega) h
-  obtain ⟨a, h⟩ := extend P base hp Cycle.zero x ((zeroTorsorEquiv (k := ℤ) {x}).symm e)
+  obtain ⟨a, h⟩ := extend P base hp Cycle.zero x ((zeroTorsorEquiv (k := R) {x}).symm e)
   exact ⟨zeroTorsorEquiv Set.univ a, (zeroTorsorEquiv_restrictClass ..).symm.trans
-    ((congrArg (zeroTorsorEquiv (k := ℤ) {x}) h).trans (Equiv.apply_symm_apply ..))⟩
+    ((congrArg (zeroTorsorEquiv (k := R) {x}) h).trans (Equiv.apply_symm_apply ..))⟩
 
 lemma orientation (e : 0 < m) (x : X) : Bijective
-    ((awayFrom ℤ {x}).quotientMap.homologyMap (m+1)) := by
-  have h : (awayFrom ℤ {x}).quotientMap =
-     (relativeToEmpty (k := ℤ) X).compose (restrictionMap (subset_univ {x})) :=
+    ((awayFrom R {x}).quotientMap.homologyMap (m+1)) := by
+  have h : (awayFrom R {x}).quotientMap =
+     (relativeToEmpty (k := R) X).compose (restrictionMap (subset_univ {x})) :=
     Hom.ext _ _ fun _ _ => rfl
   rw [h, Hom.homologyMap_comp]
-  exact (topRestriction P base hp x).comp (bijective_relativeToEmpty (by omega))
+  exact (topRestriction (R := R) P base hp x).comp (bijective_relativeToEmpty (by omega))
 
-theorem topRank (e : 0 < m) : Nonempty (augmentedHomology ℤ X (m+1) ≃ₗ[ℤ] ℤ) := by
+theorem topRank (e : 0 < m) : Nonempty (augmentedHomology R X (m+1) ≃ₗ[R] R) := by
   let x := Classical.arbitrary X
-  exact ((Frame.hasLocalOrientationModule P (k := ℤ) x).rank_one).map
-    (fun L => (Hom.equiv _ (orientation P base hp e x)).trans L)
+  exact ((Frame.hasLocalOrientationModule P (k := R) x).rank_one).map
+    (fun L => (Hom.equiv _ (orientation (R := R) P base hp e x)).trans L)
 
 structure OrientedHomologySphere (X : Type) [TopologicalSpace X] : Prop where
   zero : Nonempty (homology ℤ X 0 ≃ₗ[ℤ] ℤ)

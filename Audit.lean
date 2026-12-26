@@ -218,3 +218,26 @@ open S4Undecidability
 #print axioms FilledSpace.homologySphere
 #print axioms FilledSpace.witness
 #print axioms lemma_3_1
+
+#print axioms Monodromy.rational_middle
+#print axioms Monodromy.integral_middle
+#print axioms Monodromy.fourSphere
+#print axioms Monodromy.sixSphere
+#print axioms CircleEuler.product
+#print axioms SphereEuler.sphere
+#print axioms SurgeryEuler.family
+#print axioms SurgeryEuler.exterior
+#print axioms SurgeryEuler.filled
+#print axioms SurgeryEuler.surgery
+#print axioms SurgeryEuler.six
+#print axioms Construction.summand_euler
+#print axioms Construction.uncap
+#print axioms Construction.Sum.charts
+#print axioms Construction.Sum.euler
+#print axioms Construction.euler
+#print axioms Construction.group
+#print axioms Construction.atlas
+#print axioms Construction.realization
+#print axioms Certificate.surgery_homology
+#print axioms Certificate.Search.withHomology
+#print axioms Recognition.no_recognizer_with_homology

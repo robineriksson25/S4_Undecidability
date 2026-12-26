@@ -31,6 +31,10 @@ link and reprove termination. This is a Lean interface requirement, **not**
 a gap in Peng's invocation of the topological theorem. Separately, the homology
 promise must hold even for nontrivial perfect π₁. The [OAI homology-sphere criterion](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/AlgebraicTopology/AugmentedSingular/FourManifold.lean)
 assumes simple connectivity and cannot discharge that obligation by itself.
+We now use [a generalization to perfect π₁](../S4Undecidability/FourHomology.lean)
+and [apply it to the accepted space](../S4Undecidability/CertifiedHomology.lean).
+This proves the homology promise from the closed manifold, group and Euler
+data, not the classification of simply connected outputs.
 
 ## Reuse and verification
 

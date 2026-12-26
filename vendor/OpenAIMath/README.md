@@ -39,3 +39,14 @@ in the project modules Monodromy, PerfectH1, IntegralStalk, PerfectDuality
 and Lemma31. In particular, we do **not** assume the filling is simply
 connected. A perfect group has no nontrivial integral affine action, which
 allows the extension argument for the local primitive torsors to go through.
+
+## Four-dimensional homology and Euler characteristic
+
+Four additional files at the same revision and license complete the import
+closure of [FourManifold](OAI/AlgebraicTopology/AugmentedSingular/FourManifold.lean):
+that module, EulerOpenCover, EulerCharacteristic and CoefficientChange.
+Local changes are notices and whitespace. The project uses the upstream
+definition of an integral homology four-sphere. [FourHomology](../../S4Undecidability/FourHomology.lean)
+adapts the proof to perfect fundamental groups by using affine monodromy over
+commutative rings, in particular ℚ and ℤ/r. This leaves the upstream
+simply connected theorem unchanged.

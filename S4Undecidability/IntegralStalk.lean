@@ -7,7 +7,7 @@ public import OAI.AlgebraicTopology.AugmentedSingular.TopDegree
 # Extending local primitives for perfect fundamental groups
 
 Following OAI's LocalOrientations and TopDegree (Apache 2.0), but replacing
-simple connectivity by the perfectness argument for integral affine torsors.
+simple connectivity by the perfectness argument for rank-one affine torsors.
 -/
 
 @[expose] public section
@@ -18,8 +18,8 @@ namespace S4Undecidability.Monodromy
 open OAI.AlgebraicTopology PathDescent AugmentedComplex AugmentedComplex.Subcomplex
 open AugmentedSingular AugmentedSingular.LocalHomology Set
 
-variable {X : Type} [TopologicalSpace X] {n : ℕ} {K : Set X}
-  {z : ChainGroup ℤ X n} {a b : ChainGroup ℤ X (n+1)}
+variable {R : Type} [CommRing R] {X : Type} [TopologicalSpace X] {n : ℕ} {K : Set X}
+  {z : ChainGroup R X n} {a b : ChainGroup R X (n+1)}
 
 theorem change_anchor (ha : IsPrimitive K z a) (hb : IsPrimitive K z b)
     (x y : PrimitiveTorsor K z) :
@@ -34,22 +34,22 @@ theorem change_anchor (ha : IsPrimitive K z a) (hb : IsPrimitive K z b)
 
 variable [T2Space X]
 
-theorem preserves (P : EuclideanAtlas X n) (hz : (chain ℤ X).Cycle z) (i : X)
-    (x : P.openPatch i) (ha : IsPrimitive {x.val} z a) (r s t u : ℤ) :
+theorem preserves (P : EuclideanAtlas X n) (hz : (chain R X).Cycle z) (i : X)
+    (x : P.openPatch i) (ha : IsPrimitive {x.val} z a) (c r s t u : R) :
     let f := (P.sectionGerms z hz).branch i x
     let g := primitiveEquivHomology ha
-    g (f r) - g (f s) = g (f t) - g (f u) ↔ r - s = t - u := by
-  let H : OrientationPatch ℤ n (P.closedPatch i) := P.orientationPatch i
+    g (f r) - g (f s) = c • (g (f t) - g (f u)) ↔ r - s = c * (t - u) := by
+  let H : OrientationPatch R n (P.closedPatch i) := P.orientationPatch i
   have Q : ∃ w, IsPrimitive (P.closedPatch i) z w :=
     relativeBoundary_iff_exists_primitive.mp (H.local_rank_one.vanishes_elsewhere n
-      (by omega) ((awayFrom ℤ _).quotientMap.f z) (RelativeCycle.of hz))
+      (by omega) ((awayFrom R _).quotientMap.f z) (RelativeCycle.of hz))
   let e := Nonempty.some H.local_rank_one.rank_one
   let j := primitiveEquivHomology Q.choose_spec
   let p := singleton_subset_iff.mpr (P.patch_subset i x.property)
   let f := fun v => restrictClass p z (j.symm (e.symm v))
   let g := primitiveEquivHomology ha
-  change g (f r) - g (f s) = g (f t) - g (f u) ↔ _
-  have diff (v w : ℤ) : g (f v) - g (f w) =
+  change g (f r) - g (f s) = c • (g (f t) - g (f u)) ↔ _
+  have diff (v w : R) : g (f v) - g (f w) =
       (restrictionMap p).homologyMap (n+1) (e.symm (v-w)) := by
     rw [show g = primitiveEquivHomology ha from rfl, change_anchor ha (Q.choose_spec.trim p)]
     unfold f
@@ -57,24 +57,19 @@ theorem preserves (P : EuclideanAtlas X n) (hz : (chain ℤ X).Cycle z) (i : X)
     change (restrictionMap p).homologyMap (n+1) (j (j.symm (e.symm v))) -
       (restrictionMap p).homologyMap (n+1) (j (j.symm (e.symm w))) = _
     rw [j.apply_symm_apply, j.apply_symm_apply, map_sub, map_sub]
-  rw [diff, diff, (H.stalk_iso x.val (P.patch_subset i x.property) (n+1)).injective.eq_iff,
+  rw [diff, diff, ← map_smul, ← map_smul, smul_eq_mul, (H.stalk_iso x.val (P.patch_subset i x.property) (n+1)).injective.eq_iff,
     e.symm.injective.eq_iff]
 
-theorem affine_germs (P : EuclideanAtlas X n) (hz : (chain ℤ X).Cycle z) (i : X)
+theorem affine_germs (P : EuclideanAtlas X n) (hz : (chain R X).Cycle z) (i : X)
     (x : P.openPatch i) : (P.sectionGerms z hz).localCoordinates i x ∈ affine := by
   let D := P.sectionGerms z hz
   let f := D.localCoordinates i x
   obtain ⟨a,ha,_⟩ := exists_primitiveClass (D.fiberEquiv x.val 0)
-  intro r s
-  change f (r+s) = f r + f s - f 0
-  suffices f (r+s) - f r = f s - f 0 by omega
-  apply (preserves P hz i x ha _ _ _ _).mp
-  change primitiveEquivHomology ha (D.branch i x (D.localCoordinates i x (r+s))) -
-    primitiveEquivHomology ha (D.branch i x (D.localCoordinates i x r)) =
-    primitiveEquivHomology ha (D.branch i x (D.localCoordinates i x s)) -
-    primitiveEquivHomology ha (D.branch i x (D.localCoordinates i x 0))
-  simp only [D.localCoordinates_eq]
-  exact (preserves P hz _ ⟨x.val,(D.cover x.val).choose_spec⟩ ha (r+s) r s 0).mpr (by omega)
+  intro c r s t u
+  refine (preserves P hz i x ha c (f r) (f s) (f t) (f u)).symm.trans ?_
+  dsimp only [f,D]
+  simp only [PathDescent.LocalTrivializations.localCoordinates_eq]
+  exact preserves P hz _ ⟨x.val,(D.cover x.val).choose_spec⟩ ha c r s t u
 
 end S4Undecidability.Monodromy
 
