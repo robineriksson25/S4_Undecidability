@@ -10,6 +10,17 @@ This is a partial formalization, not a proof or refutation of the main theorem.
 
 ## Machine-checked results
 
+**Lemma 3.1 is proved.** [Lemma31.lean](S4Undecidability/Lemma31.lean)
+exports `S4Undecidability.lemma_3_1`. Its only inputs are a natural number
+q, primality and 7 ≤ q. The witness is a compact, Hausdorff, second-countable,
+path-connected smooth three-manifold without boundary. It carries a chosen
+integral fundamental class generating the local homology at every point.
+The two generators in [FillingVertex](S4Undecidability/FillingVertex.lean)
+belong to the fundamental group of that very space, not just a presentation.
+The proof checks infinite order, the central q-th power, ordinary subgroup
+generation by the differences in (3.1), and triviality of every image in
+which h becomes central.
+
 | Paper | Lean | Scope |
 |---|---|---|
 | §2 | [Summand](S4Undecidability/Summand.lean) | Fundamental group of S¹ × Y, via arbitrary positive circle period and winding number. |
@@ -25,7 +36,10 @@ This is a partial formalization, not a proof or refutation of the main theorem.
 | §3 | [Plane](S4Undecidability/Plane.lean) | Construct the twice-punctured plane, its two contractible slit patches, and the three open seam strips. Compute its marked fundamental group; verify the sign of the circle coordinate in the product chart. |
 | §3 | [Cuffs](S4Undecidability/Cuffs.lean), [Polar](S4Undecidability/Polar.lean), [Oriented](S4Undecidability/Oriented.lean) | Construct three disjoint annular ends and parametrize their circles. The induced maps send winding n to the n-th power of k, l, or (kl)⁻¹, with the outer end oriented clockwise. |
 | §3 | [EndChart](S4Undecidability/EndChart.lean), [Peripheral](S4Undecidability/Peripheral.lean), [Transport](S4Undecidability/Transport.lean), [Filling](S4Undecidability/Filling.lean) | Construct the three collar transitions. Prove the peripheral rule for all torus loops and derive the filling group from the pointwise transitions, with arbitrary cover basepoints and access paths. |
-| §3 | [OpenStar](S4Undecidability/OpenStar.lean), [FilledSpace](S4Undecidability/FilledSpace.lean) | Glue three open solid tori to the punctured plane times a circle. Construct the cover and charts and compute π₁ for every prime q ≥ 7, with no geometric hypotheses. Compactness, separation, manifold structure and integral homology are not yet proved for this model. |
+| §3 | [OpenStar](S4Undecidability/OpenStar.lean), [FilledSpace](S4Undecidability/FilledSpace.lean) | Glue three open solid tori to the punctured plane times a circle. Construct the cover and charts and compute π₁ for every prime q ≥ 7, with no geometric hypotheses. |
+| §3 | [CompactFilling](S4Undecidability/CompactFilling.lean), [SeparatedFilling](S4Undecidability/SeparatedFilling.lean) | A truncated central region and three smaller solid tori give a compact cover. Radial equations separate core points from the center. |
+| §3 | [ManifoldFilling](S4Undecidability/ManifoldFilling.lean), [SmoothOverlap](S4Undecidability/SmoothOverlap.lean) | Construct the atlas over ℝ × ℝ × ℝ. Check smoothness of all chart changes in both directions using local logarithms, polar coordinates and the inverse integral matrices. |
+| §3 | [PerfectH1](S4Undecidability/PerfectH1.lean), [Monodromy](S4Undecidability/Monodromy.lean), [IntegralStalk](S4Undecidability/IntegralStalk.lean), [PerfectDuality](S4Undecidability/PerfectDuality.lean) | Compute ordinary integral singular homology: ℤ in degrees 0 and 3, zero otherwise. Perfectness kills the action on local primitives, first on slopes and then on translations. This replaces simple connectivity in the [OpenAI homology argument](vendor/OpenAIMath/README.md). |
 | §3 | [Surgery](S4Undecidability/Surgery.lean) | Generation by differences (3.1), also in homomorphic images, and the central power, from the filling relations, generation and sign condition. See the lift argument below. |
 | §3 | [Lift](S4Undecidability/Lift.lean) | The seven-relator presentation, integral corrections, parity, and infinite orders of h and f conditional on the specified lift data. The next row discharges the lift hypothesis. |
 | §3 | [Triangle](S4Undecidability/Triangle.lean), [Projective](S4Undecidability/Projective.lean), [Cyclic](S4Undecidability/Cyclic.lean), [Unwrap](S4Undecidability/Unwrap.lean), [Action](S4Undecidability/Action.lean) | Matrix periods, projective action, cyclic order, ordered lifts and infinite order for all primes q ≥ 7. The geometric realization as π₁ of a smooth homology three-sphere is separate. |
@@ -91,7 +105,7 @@ The following are **hypotheses, not implemented constructions**:
    Supply a computable certificate checker and extractor. Prove that a certificate
    exists for each six-factor presentation, and that every accepted certificate
    yields a promised space with the correct fundamental group. This includes
-   the manifold realization in Lemma 3.1, surgery and homology in Proposition 2.1
+   using the proved three-manifolds of Lemma 3.1 in the four-dimensional surgery and homology calculation of Proposition 2.1
    (including existence of disjoint framed representatives, construction of the open covers and charts, and identification of the boundary classes),
    the PL link conditions, and a uniform computability proof on codes for the presentation-isomorphism checker. The finite-type Decidable instance in IsoCert is not by itself such a proof.
 2. Show that each simply connected promised output is homeomorphic to S⁴.

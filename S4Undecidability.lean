@@ -36,3 +36,4 @@ public import S4Undecidability.Plane
 public import S4Undecidability.Oriented
 public import S4Undecidability.Filling
 public import S4Undecidability.FilledSpace
+public import S4Undecidability.Lemma31
