@@ -178,3 +178,14 @@ open S4Undecidability
 #print axioms Transport.compare
 #print axioms Filling.matches_of_transition
 #print axioms Filling.group_of_transition
+
+#print axioms OpenStar.Data.mid_open
+#print axioms OpenStar.Data.side_open
+#print axioms OpenStar.Data.cover
+#print axioms FilledSpace.diskPolar
+#print axioms FilledSpace.open_right
+#print axioms FilledSpace.data
+#print axioms FilledSpace.charts
+#print axioms FilledSpace.center_transition
+#print axioms FilledSpace.connected
+#print axioms FilledSpace.fundamentalGroup
