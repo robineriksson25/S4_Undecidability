@@ -266,3 +266,27 @@ open S4Undecidability
 #print axioms Framed.move_circle
 #print axioms Framed.realize_words
 #print axioms Framed.realize_codes
+
+#print axioms SumGeometry.open_polar
+#print axioms SumGeometry.Balls.connected_outside
+#print axioms SumGeometry.Balls.caps
+#print axioms SumGeometry.central
+#print axioms SumGeometry.arms
+#print axioms DependentStar.Data.cover
+#print axioms DependentStar.Data.hausdorff
+#print axioms DependentStar.Data.secondCountable
+#print axioms SumGeometry.compact_cover
+#print axioms Initial.charts
+#print axioms Initial.compact
+#print axioms Initial.hausdorff
+#print axioms Initial.secondCountable
+#print axioms Initial.connected
+#print axioms Initial.atlas
+#print axioms Initial.euler
+#print axioms Initial.fundamentalGroup
+#print axioms Initial.realize_codes
+#print axioms Framed.neighborhoods
+#print axioms Framed.shrink_into
+#print axioms Framed.simultaneous
+#print axioms Framed.disjoint_family
+#print axioms Framed.approximation

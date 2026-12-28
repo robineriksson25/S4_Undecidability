@@ -31,14 +31,19 @@ group in (2.1), χ = −10 before and χ = 2 after surgery, and integral
 homology of S⁴. No post-surgery chart or boundary class is an input.
 [Representatives](S4Undecidability/Representatives.lean) turns every surgery
 word into a continuous circle map and proves that unbased homotopy preserves
-the required class. Thus the remaining inputs to `Framed.realize_codes`
-are a compact Hausdorff space with the specified connected-sum charts
-and a simultaneous framed approximation theorem there. Smoothness of the
-output and effective triangulation are separate obligations.
+the required class. [ConnectedSum](S4Undecidability/ConnectedSum.lean)
+constructs the fixed initial manifold, with no geometric assumptions.
+For each surgery code, `Initial.realize_codes` needs only simultaneous
+framed approximation on this space. [ShrinkFrames](S4Undecidability/ShrinkFrames.lean)
+reduces this to moving one circle off a finite family at a time and
+providing each resulting circle with an individual frame. Neither of those
+two inputs is yet proved. Smoothness and effective triangulation of the
+output are separate obligations.
 
 | Paper | Lean | Scope |
 |---|---|---|
 | §2 | [Summand](S4Undecidability/Summand.lean) | Fundamental group of S¹ × Y, via arbitrary positive circle period and winding number. |
+| §2 | [ChooseBalls](S4Undecidability/ChooseBalls.lean), [BallCaps](S4Undecidability/BallCaps.lean), [DependentStar](S4Undecidability/DependentStar.lean), [JoinBalls](S4Undecidability/JoinBalls.lean) | Remove six points from S⁴ and one from each product. Glue the punctured balls by reversing the radius. The closed half-necks cover the sum, and smaller closed subballs give Hausdorff separation. |
 | §2 | [SurgeryPolar](S4Undecidability/SurgeryPolar.lean), [Exterior](S4Undecidability/Exterior.lean), [CutPaste](S4Undecidability/CutPaste.lean) | Removing the disjoint cores leaves a path-connected open set. Glue in B² × S² along the common punctured models using the same radial coordinate. |
 | §2 | [FramedCovers](S4Undecidability/FramedCovers.lean), [CoreLoop](S4Undecidability/CoreLoop.lean), [ClosedReplacement](S4Undecidability/ClosedReplacement.lean) | Construct both covers, identify the killed class with the old core, and prove compactness and separation by trimming the tubes. Second countability is inherited from the input. |
 | §2 | [Gluing](S4Undecidability/Gluing.lean), [Pieces](S4Undecidability/Pieces.lean) | Using [OpenAI's van Kampen theorem](vendor/OpenAIMath/README.md), compute π₁ from connected-sum and surgery covers with specified local groups and boundary data. Existence of these geometric covers is not proved. |
@@ -125,8 +130,8 @@ The following are **hypotheses, not implemented constructions**:
    Supply a computable certificate checker and extractor. Prove that a certificate
    exists for each six-factor presentation, and that every accepted certificate
    yields a promised space with the correct fundamental group. This includes
-   constructing the connected sum, approximating the six circle maps by
-   disjoint framed representatives, and proving smoothness after surgery.
+   approximating the six circle maps by disjoint framed representatives
+   on the constructed sum and proving smoothness after surgery.
    On the PL side we need triangulation, link certification, comparison of
    simplicial and singular Euler characteristics, and uniform computability
    on codes for the presentation-isomorphism checker. The finite-type
