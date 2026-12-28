@@ -21,16 +21,26 @@ The proof checks infinite order, the central q-th power, ordinary subgroup
 generation by the differences in (3.1), and triviality of every image in
 which h becomes central.
 
-**Proposition 2.1, conditional geometric realization.** For the six factors
-used in §8, [Realization](S4Undecidability/Realization.lean) takes connected-sum
-and replacement charts, the attaching classes, and compactness and Hausdorff
-separation of the output. It derives a four-dimensional Euclidean atlas, the
-group in (2.1), χ = −10 before and χ = 2 after surgery, and the integral
-homology of S⁴. It does not yet construct those four-dimensional charts.
+**Proposition 2.1, topological surgery step.** For the six factors used in §8,
+[FramedSurgery](S4Undecidability/FramedSurgery.lean) starts with a compact
+Hausdorff connected sum, disjoint open tube embeddings S¹ × B³, and the
+prescribed conjugacy classes of the actual core loops up to reversal.
+It constructs the replacement space and proves compactness, Hausdorff
+separation, path connectivity, a four-dimensional Euclidean atlas, the
+group in (2.1), χ = −10 before and χ = 2 after surgery, and integral
+homology of S⁴. No post-surgery chart or boundary class is an input.
+[Representatives](S4Undecidability/Representatives.lean) turns every surgery
+word into a continuous circle map and proves that unbased homotopy preserves
+the required class. Thus the remaining inputs to `Framed.realize_codes`
+are a compact Hausdorff space with the specified connected-sum charts
+and a simultaneous framed approximation theorem there. Smoothness of the
+output and effective triangulation are separate obligations.
 
 | Paper | Lean | Scope |
 |---|---|---|
 | §2 | [Summand](S4Undecidability/Summand.lean) | Fundamental group of S¹ × Y, via arbitrary positive circle period and winding number. |
+| §2 | [SurgeryPolar](S4Undecidability/SurgeryPolar.lean), [Exterior](S4Undecidability/Exterior.lean), [CutPaste](S4Undecidability/CutPaste.lean) | Removing the disjoint cores leaves a path-connected open set. Glue in B² × S² along the common punctured models using the same radial coordinate. |
+| §2 | [FramedCovers](S4Undecidability/FramedCovers.lean), [CoreLoop](S4Undecidability/CoreLoop.lean), [ClosedReplacement](S4Undecidability/ClosedReplacement.lean) | Construct both covers, identify the killed class with the old core, and prove compactness and separation by trimming the tubes. Second countability is inherited from the input. |
 | §2 | [Gluing](S4Undecidability/Gluing.lean), [Pieces](S4Undecidability/Pieces.lean) | Using [OpenAI's van Kampen theorem](vendor/OpenAIMath/README.md), compute π₁ from connected-sum and surgery covers with specified local groups and boundary data. Existence of these geometric covers is not proved. |
 | §2 | [Eliminate](S4Undecidability/Eliminate.lean), [KillLoop](S4Undecidability/KillLoop.lean) | Eliminate all six circle generators by mutually inverse maps. A binary pushout with trivial side is a quotient even for noninjective overlap maps. |
 | §2 | [Homology](S4Undecidability/Homology.lean) | Perfectness kills the abelianization for every output. Given χ = 2, endpoint and duality identifications, finite generation and the H₁ comparison, all middle homology vanishes, including torsion. |
@@ -115,8 +125,8 @@ The following are **hypotheses, not implemented constructions**:
    Supply a computable certificate checker and extractor. Prove that a certificate
    exists for each six-factor presentation, and that every accepted certificate
    yields a promised space with the correct fundamental group. This includes
-   constructing the connected sum and disjoint framed representatives, proving
-   the attaching classes, and obtaining a closed smooth surgery output.
+   constructing the connected sum, approximating the six circle maps by
+   disjoint framed representatives, and proving smoothness after surgery.
    On the PL side we need triangulation, link certification, comparison of
    simplicial and singular Euler characteristics, and uniform computability
    on codes for the presentation-isomorphism checker. The finite-type

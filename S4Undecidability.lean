@@ -39,3 +39,5 @@ public import S4Undecidability.FilledSpace
 public import S4Undecidability.Lemma31
 public import S4Undecidability.CertifiedHomology
 public import S4Undecidability.Realization
+public import S4Undecidability.FramedSurgery
+public import S4Undecidability.Representatives
