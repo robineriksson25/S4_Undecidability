@@ -290,3 +290,12 @@ open S4Undecidability
 #print axioms Framed.simultaneous
 #print axioms Framed.disjoint_family
 #print axioms Framed.approximation
+
+#print axioms Construction.product_smooth
+#print axioms SmoothAtlas.within_open
+#print axioms SmoothAtlas.star
+#print axioms SumGeometry.central_compatible
+#print axioms SumGeometry.arms_compatible
+#print axioms SumGeometry.smooth_turn
+#print axioms SumGeometry.mixed
+#print axioms Initial.smooth

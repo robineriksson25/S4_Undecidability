@@ -33,6 +33,9 @@ homology of S⁴. No post-surgery chart or boundary class is an input.
 word into a continuous circle map and proves that unbased homotopy preserves
 the required class. [ConnectedSum](S4Undecidability/ConnectedSum.lean)
 constructs the fixed initial manifold, with no geometric assumptions.
+[SmoothSum](S4Undecidability/SmoothSum.lean) equips that same space with a
+smooth atlas by choosing smooth ball charts and checking the reversed
+radial transitions.
 For each surgery code, `Initial.realize_codes` needs only simultaneous
 framed approximation on this space. [ShrinkFrames](S4Undecidability/ShrinkFrames.lean)
 reduces this to moving one circle off a finite family at a time and

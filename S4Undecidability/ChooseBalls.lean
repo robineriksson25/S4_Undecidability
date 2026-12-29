@@ -1,6 +1,8 @@
 module
 
 public import S4Undecidability.BallCaps
+public import S4Undecidability.SmallCharts
+public import S4Undecidability.ProductSmooth
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -45,19 +47,47 @@ def arrange {I X : Type} [TopologicalSpace X] (label : I ↪ ℕ)
     exact (separated (label.injective.ne h)).not_ge
       ((dist_triangle_left _ _ _).trans (by linarith))
 
+open SmoothAtlas
+open scoped Manifold ContDiff
+
+def Compatible {I X : Type} [TopologicalSpace X] [ChartedSpace E X] (a : Balls I X) : Prop :=
+  ∀ i (u : E → Collar.Ball 4) x, ContinuousAt u x →
+    (ContDiffAt ℝ ∞ (Subtype.val ∘ u) x ↔ plot (a.ball i ∘ u) x)
+
+theorem compatible_balls {I X : Type} [TopologicalSpace X] [ChartedSpace E X]
+    (label : I ↪ ℕ) (p : Param (plot (X := X))) :
+    Compatible (arrange label p.f p.embedding) := by
+  intro i u x h
+  let c := offset (label i)
+  have hc : ContinuousAt (fun z => c + (u z).val) x :=
+    continuousAt_const.add (continuous_subtypeVal.continuousAt.comp h)
+  refine Iff.trans ?_ (p.smooth _ _ hc)
+  constructor
+  · intro hu
+    exact contDiffAt_const.add hu
+  · intro hu
+    simpa only [c, add_sub_cancel_left, Function.comp_def] using hu.sub (contDiffAt_const (c := c))
+
 def central : Balls Six.Idx Certificate.Sphere4 := by
   let _ : Fintype PathSystem.Vertex := Fintype.ofEquiv _ Reduction.vertexEquiv
   let label : Six.Idx ↪ ℕ := (Fintype.equivFin Six.Idx).toEmbedding.trans Fin.valEmbedding
   let p : Spheres.Sphere 4 := ⟨EuclideanSpace.single 0 1, by simp⟩
-  exact arrange label (Subtype.val ∘ (Spheres.chart p).symm)
-    (isOpen_compl_singleton.isOpenEmbedding_subtypeVal.comp (Spheres.chart p).symm.isOpenEmbedding)
+  let c := SmoothAtlas.choose p
+  exact arrange label c.f c.embedding
+
+theorem central_compatible : Compatible central := compatible_balls _ _
+
+local instance armCharts (i : Six.Idx) : ChartedSpace E (Solid.T × Summand₃ i) :=
+  productCharts i
 
 def arms (i : Six.Idx) : Balls Unit (Solid.T × Summand₃ i) := by
+  let _ := product_smooth i
   let label : Unit ↪ ℕ := ⟨fun _ => 0, fun _ _ _ => Subsingleton.elim _ _⟩
   let x : Solid.T × Summand₃ i := (0,(FilledSpace.cover (matrices i)).basepoint)
-  let c := product_atlas i x
-  let e := (EuclideanSpace.equiv (Fin 4) ℝ).toHomeomorph
-  exact arrange label (c.choose ∘ e) (c.choose_spec.1.comp e.isOpenEmbedding)
+  let c := SmoothAtlas.choose x
+  exact arrange label c.f c.embedding
+
+theorem arms_compatible (i : Six.Idx) : Compatible (arms i) := compatible_balls _ _
 
 end S4Undecidability.SumGeometry
 
