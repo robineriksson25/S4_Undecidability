@@ -317,3 +317,13 @@ open S4Undecidability
 #print axioms SmoothSurgery.realization
 #print axioms SmoothSurgery.realize_codes
 #print axioms SmoothSurgery.LocalFrame.toFrame
+#print axioms SmoothSurgery.TubeGerm.extend
+#print axioms Perturb.branches
+#print axioms Perturb.branch_smooth
+#print axioms Perturb.recover
+#print axioms Perturb.smooth_solve
+#print axioms Perturb.escape
+#print axioms Perturb.graph_frame
+#print axioms Perturb.separate
+#print axioms Perturb.individual
+#print axioms Perturb.realize_codes

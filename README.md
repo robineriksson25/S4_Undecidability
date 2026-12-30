@@ -46,8 +46,19 @@ circles into the transverse three-ball. Their images have Hausdorff
 dimension at most one, so a parallel copy of the new circle misses them.
 [SmoothReplacement](S4Undecidability/SmoothReplacement.lean) checks that
 shrinking preserves smooth frames and that the replacement has smooth
-chart changes across each punctured tube. Individual framed representatives
-and effective triangulation are not yet constructed.
+chart changes across each punctured tube.
+
+**Removing self-intersections.** [SeparateLoop](S4Undecidability/SeparateLoop.lean)
+weakens the geometric input further: each free homotopy class need only
+have a representative with a local product map near its axis, allowed to
+overlap itself. For a circle phase z, perturb the axis by
+a + Re(z)b + Im(z)c, with a, b, c in ℝ³. A collision fixes two of these
+vectors once we know a tube point, an inverse branch and the third vector.
+The [exceptional sets](S4Undecidability/PerturbParameters.lean) are therefore
+countably many smooth images of subsets of ℝ⁷ in ℝ⁹. Choosing a small
+parameter outside them makes the axis injective. Compactness then gives a
+product neighborhood. Constructing the local product maps and implementing
+effective triangulation remain open.
 
 | Paper | Lean | Scope |
 |---|---|---|
@@ -139,8 +150,8 @@ The following are **hypotheses, not implemented constructions**:
    Supply a computable certificate checker and extractor. Prove that a certificate
    exists for each six-factor presentation, and that every accepted certificate
    yields a promised space with the correct fundamental group. This includes
-   finding one smoothly framed representative of an arbitrary circle map
-   on the constructed sum, up to free homotopy.
+   finding a locally framed, possibly self-intersecting representative of
+   an arbitrary circle map on the constructed sum, up to free homotopy.
    On the PL side we need triangulation, link certification, comparison of
    simplicial and singular Euler characteristics, and uniform computability
    on codes for the presentation-isomorphism checker. The finite-type

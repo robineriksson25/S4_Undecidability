@@ -45,3 +45,4 @@ public import S4Undecidability.ShrinkFrames
 public import S4Undecidability.SmoothSum
 public import S4Undecidability.SmoothRealization
 public import S4Undecidability.LocalFrame
+public import S4Undecidability.SeparateLoop

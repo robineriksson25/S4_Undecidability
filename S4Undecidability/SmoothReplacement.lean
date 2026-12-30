@@ -21,6 +21,15 @@ open scoped Manifold ContDiff Topology
 
 variable {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y]
 
+theorem shrink_plot (r : ℝ) (hr : 0 < r) (hr' : r ≤ 1) (u : E → Old) (x : E) :
+    oldPlot u x ↔ oldPlot (Prod.map (id : Solid.T → Solid.T) (shrink r hr hr') ∘ u) x := by
+  apply and_congr_right
+  intro _
+  change ContDiffAt ℝ ∞ (fun t => (u t).2.val) x ↔
+    ContDiffAt ℝ ∞ (fun t => r • (u t).2.val) x
+  exact ⟨fun h => h.const_smul r, fun h => by
+    simpa only [inv_smul_smul₀ hr.ne'] using h.const_smul r⁻¹⟩
+
 theorem Compatible.shrink_frame {f : Old → Y} (h : Compatible f)
     (r : ℝ) (hr : 0 < r) (hr' : r ≤ 1) :
     Compatible (f ∘ Prod.map (id : Solid.T → Solid.T) (shrink r hr hr')) := by
@@ -28,12 +37,7 @@ theorem Compatible.shrink_frame {f : Old → Y} (h : Compatible f)
   let g := Prod.map (id : Solid.T → Solid.T) (shrink r hr hr')
   have hg : Continuous g := continuous_id.prodMap (shrink_open r hr hr').continuous
   refine Iff.trans ?_ (h (g ∘ u) x (hg.continuousAt.comp hu))
-  apply and_congr_right
-  intro _
-  change ContDiffAt ℝ ∞ (fun t => (u t).2.val) x ↔
-    ContDiffAt ℝ ∞ (fun t => r • (u t).2.val) x
-  exact ⟨fun h => h.const_smul r, fun h => by
-    simpa only [inv_smul_smul₀ hr.ne'] using h.const_smul r⁻¹⟩
+  exact shrink_plot r hr hr' u x
 
 variable [T2Space Y]
 

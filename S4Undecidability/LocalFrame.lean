@@ -20,13 +20,43 @@ open scoped Manifold ContDiff Topology
 
 variable {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y]
 
-/-- Only the axis is required to be globally injective. Off the indicated
-open neighborhood neither continuity nor smoothness is required. -/
-def LocalFrame (c : C(Solid.T,Y)) : Prop :=
-  Function.Injective c ∧ ∃ (f : Old → Y) (U : Set Old), IsOpen U ∧
+/-- A local product along the circle. Different sheets may overlap.
+We only require chart properties on an open neighborhood of the axis. -/
+def TubeGerm (c : C(Solid.T,Y)) : Prop :=
+  ∃ (f : Old → Y) (U : Set Old), IsOpen U ∧
     range Tubes.axis ⊆ U ∧ (∀ t, f (Tubes.axis t) = c t) ∧ IsLocalHomeomorphOn f U ∧
     ∀ (u : E → Old) (x : E), u x ∈ U → ContinuousAt u x →
       (oldPlot u x ↔ plot (f ∘ u) x)
+
+def LocalFrame (c : C(Solid.T,Y)) : Prop := Function.Injective c ∧ TubeGerm c
+
+private theorem restrictFrame (f : Old → Y) (U : Set Old) (ho : IsOpen U)
+    (hu : range Tubes.axis ⊆ U) (loc : IsLocalHomeomorphOn f U)
+    (compat : ∀ (u : E → Old) (x : E), u x ∈ U → ContinuousAt u x →
+      (oldPlot u x ↔ plot (f ∘ u) x)) :
+    ∃ g : Old → Old, IsOpenEmbedding g ∧ range g ⊆ U ∧
+      (∀ t, g (Tubes.axis t) = Tubes.axis t) ∧ IsLocalHomeomorph (f ∘ g) ∧ Compatible (f ∘ g) := by
+  let scaled (g : Old → Old) := ∃ (r : ℝ) (hr : 0 < r) (hr' : r ≤ 1),
+    g = Prod.map (id : Solid.T → Solid.T) (shrink r hr hr')
+  obtain ⟨g,hg,sub,⟨r,hr,hr',hg'⟩,fix⟩ := shrink_with (id : Old → Old)
+    (Homeomorph.refl Old).isOpenEmbedding U ho scaled
+    (fun r hr hr' => ⟨r,hr,hr',rfl⟩)
+    (fun t => hu (mem_range_self t))
+  have mem (x) := sub (mem_range_self x)
+  have localMap : IsLocalHomeomorph (f ∘ g) :=
+    isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.mpr
+      (loc.comp hg.isLocalHomeomorph.isLocalHomeomorphOn (fun x _ => mem x))
+  refine ⟨g,hg,sub,fix,localMap,?_⟩
+  · intro u x hx
+    refine Iff.trans ?_ (compat (g ∘ u) x (mem (u x)) (hg.continuous.continuousAt.comp hx))
+    rw [hg']
+    exact shrink_plot r hr hr' u x
+
+theorem TubeGerm.extend {c : C(Solid.T,Y)} (h : TubeGerm c) :
+    ∃ f : Old → Y, IsLocalHomeomorph f ∧ Compatible f ∧ ∀ t, f (Tubes.axis t) = c t := by
+  obtain ⟨f,U,ho,hu,eq,loc,compat⟩ := h
+  obtain ⟨g,_,_,fix,hl,hc⟩ := restrictFrame f U ho hu loc compat
+  exact ⟨_,hl,hc,fun t => (congrArg f (fix t)).trans (eq t)⟩
 
 theorem LocalFrame.toFrame [T2Space Y] {c : C(Solid.T,Y)} (h : LocalFrame c) :
     HasSmoothFrame c := by
@@ -41,30 +71,13 @@ theorem LocalFrame.toFrame [T2Space Y] {c : C(Solid.T,Y)} (h : LocalFrame c) :
       intro x hx
       obtain ⟨e,he,hf⟩ := loc x (hu hx)
       exact ⟨e.source,e.open_source.mem_nhds he,hf.symm ▸ e.injOn⟩)
-  let scaled (g : Old → Old) := ∃ (r : ℝ) (hr : 0 < r) (hr' : r ≤ 1),
-    g = Prod.map (id : Solid.T → Solid.T) (shrink r hr hr')
-  obtain ⟨g,hg,sub,⟨r,hr,hr',hg'⟩,fix⟩ := shrink_with (id : Old → Old)
-    (Homeomorph.refl Old).isOpenEmbedding (U ∩ V) (ho.inter hv) scaled
-    (fun r hr hr' => ⟨r,hr,hr',rfl⟩)
-    (fun t => ⟨hu (mem_range_self t),hsub (mem_range_self t)⟩)
-  have mem (x) := sub (mem_range_self x)
-  have localMap : IsLocalHomeomorph (f ∘ g) :=
-    isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.mpr
-      (loc.comp hg.isLocalHomeomorph.isLocalHomeomorphOn (fun x _ => (mem x).1))
-  refine ⟨f ∘ g,localMap.isOpenEmbedding_of_injective ?_,?_,?_⟩
-  · intro x y he
-    exact hg.injective (hinj (mem x).2 (mem y).2 he)
-  · intro u x hx
-    refine Iff.trans ?_ (compat (g ∘ u) x (mem (u x)).1 (hg.continuous.continuousAt.comp hx))
-    rw [hg']
-    apply and_congr_right
-    intro _
-    change ContDiffAt ℝ ∞ (fun t => (u t).2.val) x ↔
-      ContDiffAt ℝ ∞ (fun t => r • (u t).2.val) x
-    exact ⟨fun h => h.const_smul r, fun h => by
-      simpa only [inv_smul_smul₀ hr.ne'] using h.const_smul r⁻¹⟩
-  · intro t
-    exact (congrArg f (fix t)).trans (eq t)
+  obtain ⟨g,hg,sub,fix,localMap,hc⟩ := restrictFrame f (U ∩ V) (ho.inter hv)
+    (subset_inter hu hsub) (fun x hx => loc x hx.1) (fun u x hx => compat u x hx.1)
+  have mem (x) := (sub (mem_range_self x)).2
+  have inj' : Function.Injective (f ∘ g) := fun x y he =>
+    hg.injective (hinj (mem x) (mem y) he)
+  exact ⟨_, localMap.isOpenEmbedding_of_injective inj',hc,
+    fun t => (congrArg f (fix t)).trans (eq t)⟩
 
 end S4Undecidability.SmoothSurgery
 
