@@ -299,3 +299,21 @@ open S4Undecidability
 #print axioms SumGeometry.smooth_turn
 #print axioms SumGeometry.mixed
 #print axioms Initial.smooth
+
+#print axioms Framed.shrink_with
+#print axioms SmoothAtlas.openStar
+#print axioms SmoothSurgery.transition
+#print axioms SmoothSurgery.regular_new
+#print axioms SmoothSurgery.Compatible.shrink_frame
+#print axioms SmoothSurgery.simultaneous
+#print axioms SmoothSurgery.smooth
+#print axioms SmoothSurgery.escape
+#print axioms SmoothSurgery.parallel_frame
+#print axioms SmoothSurgery.parallel_homotopic
+#print axioms SmoothSurgery.smooth_transverse
+#print axioms SmoothSurgery.avoidance
+#print axioms SmoothSurgery.framed_family
+#print axioms SmoothSurgery.surgery_words
+#print axioms SmoothSurgery.realization
+#print axioms SmoothSurgery.realize_codes
+#print axioms SmoothSurgery.LocalFrame.toFrame

@@ -36,12 +36,18 @@ constructs the fixed initial manifold, with no geometric assumptions.
 [SmoothSum](S4Undecidability/SmoothSum.lean) equips that same space with a
 smooth atlas by choosing smooth ball charts and checking the reversed
 radial transitions.
-For each surgery code, `Initial.realize_codes` needs only simultaneous
-framed approximation on this space. [ShrinkFrames](S4Undecidability/ShrinkFrames.lean)
-reduces this to moving one circle off a finite family at a time and
-providing each resulting circle with an individual frame. Neither of those
-two inputs is yet proved. Smoothness and effective triangulation of the
-output are separate obligations.
+
+**Smooth realization, conditional on one-circle framing.**
+[SmoothRealization](S4Undecidability/SmoothRealization.lean) needs only
+an individually smoothly framed representative in each free homotopy
+class on this fixed sum. The representatives need not initially be disjoint.
+[AvoidCircles](S4Undecidability/AvoidCircles.lean) projects the earlier
+circles into the transverse three-ball. Their images have Hausdorff
+dimension at most one, so a parallel copy of the new circle misses them.
+[SmoothReplacement](S4Undecidability/SmoothReplacement.lean) checks that
+shrinking preserves smooth frames and that the replacement has smooth
+chart changes across each punctured tube. Individual framed representatives
+and effective triangulation are not yet constructed.
 
 | Paper | Lean | Scope |
 |---|---|---|
@@ -133,8 +139,8 @@ The following are **hypotheses, not implemented constructions**:
    Supply a computable certificate checker and extractor. Prove that a certificate
    exists for each six-factor presentation, and that every accepted certificate
    yields a promised space with the correct fundamental group. This includes
-   approximating the six circle maps by disjoint framed representatives
-   on the constructed sum and proving smoothness after surgery.
+   finding one smoothly framed representative of an arbitrary circle map
+   on the constructed sum, up to free homotopy.
    On the PL side we need triangulation, link certification, comparison of
    simplicial and singular Euler characteristics, and uniform computability
    on codes for the presentation-isomorphism checker. The finite-type

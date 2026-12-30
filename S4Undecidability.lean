@@ -43,3 +43,5 @@ public import S4Undecidability.FramedSurgery
 public import S4Undecidability.Representatives
 public import S4Undecidability.ShrinkFrames
 public import S4Undecidability.SmoothSum
+public import S4Undecidability.SmoothRealization
+public import S4Undecidability.LocalFrame

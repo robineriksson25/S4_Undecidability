@@ -51,9 +51,11 @@ theorem shrink_open (r : ℝ) (hr : 0 < r) (hr' : r ≤ 1) : IsOpenEmbedding (sh
     Metric.isOpen_ball.isOpenEmbedding_subtypeVal
   exact (h.of_comp_iff _).mp ((Homeomorph.smulOfNeZero r hr.ne').isOpenEmbedding.comp h)
 
-theorem shrink_into (f : Old → Y) (hf : IsOpenEmbedding f) (U : Set Y) (ho : IsOpen U)
+theorem shrink_with (f : Old → Y) (hf : IsOpenEmbedding f) (U : Set Y) (ho : IsOpen U)
+    (P : (Old → Y) → Prop)
+    (stable : ∀ r hr hr', P (f ∘ Prod.map (id : Solid.T → Solid.T) (shrink r hr hr')))
     (hu : ∀ x, f (Tubes.axis x) ∈ U) :
-    ∃ g : Old → Y, IsOpenEmbedding g ∧ range g ⊆ U ∧ ∀ x, g (Tubes.axis x) = f (Tubes.axis x) := by
+    ∃ g : Old → Y, IsOpenEmbedding g ∧ range g ⊆ U ∧ P g ∧ ∀ x, g (Tubes.axis x) = f (Tubes.axis x) := by
   let z : Ball 3 := ⟨0,Metric.mem_ball_self (by norm_num)⟩
   obtain ⟨A,B,_,hb,ha,hz,h⟩ := generalized_tube_lemma (isCompact_univ (X := Solid.T))
     (isCompact_singleton (x := z)) (ho.preimage hf.continuous) (by
@@ -66,7 +68,7 @@ theorem shrink_into (f : Old → Y) (hf : IsOpenEmbedding f) (U : Set Y) (ho : I
   have hr' : r ≤ 1 := min_le_right _ _
   let g := Prod.map (id : Solid.T → Solid.T) (shrink r hr hr')
   refine ⟨f ∘ g,hf.comp ((Homeomorph.refl Solid.T).isOpenEmbedding.prodMap
-    (shrink_open r hr hr')),?_,?_⟩
+    (shrink_open r hr hr')),?_,stable r hr hr',?_⟩
   · rintro _ ⟨⟨x,y⟩,rfl⟩
     apply h
     refine ⟨ha (mem_univ x),he ?_⟩
@@ -76,6 +78,12 @@ theorem shrink_into (f : Old → Y) (hf : IsOpenEmbedding f) (U : Set Y) (ho : I
   · intro x
     apply congrArg f
     exact Prod.ext rfl (Subtype.ext (smul_zero r))
+
+theorem shrink_into (f : Old → Y) (hf : IsOpenEmbedding f) (U : Set Y) (ho : IsOpen U)
+    (hu : ∀ x, f (Tubes.axis x) ∈ U) :
+    ∃ g : Old → Y, IsOpenEmbedding g ∧ range g ⊆ U ∧ ∀ x, g (Tubes.axis x) = f (Tubes.axis x) := by
+  obtain ⟨g,hg,sub,_,eq⟩ := shrink_with f hf U ho (fun _ => True) (fun _ _ _ => trivial) hu
+  exact ⟨g,hg,sub,eq⟩
 
 /-- An individual frame is a product chart extending the specified circle. -/
 def HasFrame (c : C(Solid.T,Y)) : Prop :=
